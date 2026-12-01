@@ -3,10 +3,12 @@ package com.example.mytunes;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
@@ -105,7 +107,12 @@ public class MyTunesController {
 
     @FXML
     private Slider volumeSlider;
+    ContextMenu menu = new ContextMenu();
     boolean højreKlikCheck = true;
+    MenuItem miSpilSang = new MenuItem("Afspil sang");
+    Menu miTilføjTilPlayliste = new Menu("Tilføj til playliste");
+    MenuItem miRedigerSang = new MenuItem("Rediger sang");
+    MenuItem miSletSang = new MenuItem("Slet sang");
     public final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
     public final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
     Playliste playliste = new Playliste("", 0, 0);
@@ -208,8 +215,10 @@ public class MyTunesController {
 
     @FXML
     void startPauseKnap(ActionEvent event) {
+        Sang s = sangeTableview.getSelectionModel().getSelectedItem();
+        if (s == null) return;
         try {
-            Media lyd = new Media(String.valueOf(getClass().getResource("sample-3s.mp3")));
+            Media lyd = new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil())));
             mediaPlayer = new MediaPlayer(lyd);
             mediaPlayer.seek(mediaPlayer.getStartTime());
             mediaPlayer.play();
@@ -220,32 +229,40 @@ public class MyTunesController {
     }
     @FXML
     void sangHøjreKlik(MouseEvent mouseEvent) {
-        if (mouseEvent.getButton() == MouseButton.SECONDARY && højreKlikCheck) {
+
+
+        if (mouseEvent.getButton() == MouseButton.SECONDARY /*&& højreKlikCheck*/) {
             if (sangeTableview.getSelectionModel().getSelectedItem() != null) {
                 Sang s = sangeTableview.getSelectionModel().getSelectedItem();
-                ContextMenu menu = new ContextMenu();
-                MenuItem miSpilSang = new MenuItem("Afspil sang");
-                MenuItem miTilføjTilPlayliste = new MenuItem("Tilføj til playliste");
-                MenuItem miRedigerSang = new MenuItem("Rediger sang");
-                MenuItem miSletSang = new MenuItem("Slet sang");
-
-                højreKlikCheck = false;
-
                 miSpilSang.setOnAction(event -> {
-                    Media lyd = new Media(String.valueOf(getClass().getResource("sample-3s.mp3")));
+                    Media lyd = new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil())));
                     mediaPlayer = new MediaPlayer(lyd);
                     mediaPlayer.seek(mediaPlayer.getStartTime());
                     mediaPlayer.play();
-                    højreKlikCheck = true;
+                    menu.hide();
 
                 });
-                miTilføjTilPlayliste.setOnAction(event -> {
-                    højreKlikCheck = true;
-                });
+                for (Playliste p : playlisteObsListe) {
+                    MenuItem item = new MenuItem(p.getPlaylisteNavn());
+                    item.setOnAction(event -> {
+                        p.setTid(s.getSangTid());
+                        p.tilføjSang(s);
+                        p.antalSangePlus();
+                        p.TidPlus();
+                        playlisteTableview.refresh();
+                    });
+                    miTilføjTilPlayliste.getItems().add(item);
+                }
+                miRedigerSang.setOnAction(event -> redigerLinjeSang(s));
+                miSletSang.setOnAction(event -> sangObsListe.remove(s));
 
-                menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste);
+                menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste,miRedigerSang,miSletSang);
                 menu.show(sangeTableview, mouseEvent.getScreenX(), mouseEvent.getScreenY());
             }
+        }
+        if(mouseEvent.getButton() == MouseButton.PRIMARY)
+        {
+            menu.hide();
         }
     }
 

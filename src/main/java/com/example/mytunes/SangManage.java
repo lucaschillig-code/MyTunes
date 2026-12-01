@@ -71,6 +71,22 @@ public class SangManage extends Dialogvindue {
         }
     }
 
+    public TextField getTitelfelt() {
+        return titelfelt;
+    }
+
+    public TextField getKunstnerfelt() {
+        return kunstnerfelt;
+    }
+
+    public TextField getTidsfelt() {
+        return tidsfelt;
+    }
+
+    public TextField getMp3felt() {
+        return mp3felt;
+    }
+
     @Override
     void gem() {
 
