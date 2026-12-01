@@ -30,7 +30,8 @@ public PlaylisteManage(MyTunesController myTunesController, Playliste playliste)
         if (knap.isPresent() && knap.get() == ButtonType.OK) {
             try {
                 Playliste ny = new Playliste(titelfelt.getText(), playliste.getAntalSange(), playliste.getSamlagtTid());
-                myTunesController.playlisteObsListe.add(ny);
+                myTunesController.getPlaylister().add(ny);
+                myTunesController.opdaterTabeller();
             } catch (NumberFormatException e) {
                 System.out.println("tid skal være et helt tal");
             }
@@ -54,10 +55,9 @@ public PlaylisteManage(MyTunesController myTunesController, Playliste playliste)
 
         Optional<ButtonType> knap = dialogvindue.showAndWait();
 
-        if (knap.get() == ButtonType.OK) {
+        if (knap.isPresent() && knap.get() == ButtonType.OK) {
             p.setPlaylisteNavn(titelfelt.getText());
-            myTunesController.playlisteTableview.refresh();
-            myTunesController.playlisteTableview.sort();
+            myTunesController.opdaterTabeller();
         }
 
 

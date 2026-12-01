@@ -3,14 +3,20 @@ package com.example.mytunes;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
-public class Playliste {
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
+import java.util.ArrayList;
+
+public class Playliste implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private String playlisteNavn;
     private int samlagtTid = 0;
-    private int rækkefølge = 1;
     private int tid;
 
-    public ObservableList<PlaylisteSange> sange = FXCollections.observableArrayList();
+    private ArrayList<PlaylisteSange> gemteSange = new ArrayList<>();
+    private transient ObservableList<PlaylisteSange> sange = FXCollections.observableArrayList();
     private int antalSange = 0;
 
 
@@ -26,6 +32,11 @@ public class Playliste {
 
     public void setTid(int tid) {
         this.tid = tid;
+    }
+
+    private void readObject(ObjectInputStream ind) throws IOException, ClassNotFoundException {
+        ind.defaultReadObject();
+        sange = FXCollections.observableArrayList();
     }
 
     public int getTid() {
@@ -56,6 +67,14 @@ public class Playliste {
         return sange;
     }
 
+    public void forGem() {
+        gemteSange = new ArrayList<>(sange);
+    }
+
+    public void efterLæs() {
+        sange = FXCollections.observableArrayList(gemteSange);
+    }
+
     public int antalSangePlus() {
         antalSange++;
         return antalSange;
@@ -67,8 +86,7 @@ public class Playliste {
     }
 
     public void tilføjSang(Sang nysang) {
-        sange.add(new PlaylisteSange(rækkefølge + ". " + nysang.getSangTitel() + " - " + nysang.getSangKunstner()));
-        rækkefølge++;
+        sange.add(new PlaylisteSange(nysang.getSangTitel() + " - " + nysang.getSangKunstner()));
     }
 
     @Override

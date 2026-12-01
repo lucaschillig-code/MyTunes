@@ -1,5 +1,6 @@
 package com.example.mytunes;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -11,13 +12,13 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 import javafx.scene.text.Text;
 
-import java.util.Optional;
+import java.io.*;
+import java.util.Collections;
 
 public class MyTunesController {
 
@@ -53,8 +54,7 @@ public class MyTunesController {
     public TableView<Playliste> playlisteTableview;
 
     @FXML
-    //ret integer til hvad vi gør for " 00:00 "
-    private TableColumn<Playliste, Integer> playlisteTidKolonne;
+    private TableColumn<Playliste, String> playlisteTidKolonne;
 
     @FXML
     private Text playlisterTitel;
@@ -72,8 +72,7 @@ public class MyTunesController {
     private TableColumn<Sang, String> sangKolonne;
 
     @FXML
-    //ret integer til hvad vi gør for " 00:00 "
-    private TableColumn<Sang, Integer> sangTidKolonne;
+    private TableColumn<Sang, String> sangTidKolonne;
 
     @FXML
     public TableView<Sang> sangeTableview;
@@ -109,27 +108,35 @@ public class MyTunesController {
     private Slider volumeSlider;
     ContextMenu menu = new ContextMenu();
     boolean højreKlikCheck = true;
+    private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
+    private final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
     MenuItem miSpilSang = new MenuItem("Afspil sang");
     Menu miTilføjTilPlayliste = new Menu("Tilføj til playliste");
     MenuItem miRedigerSang = new MenuItem("Rediger sang");
     MenuItem miSletSang = new MenuItem("Slet sang");
-    public final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
-    public final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
     Playliste playliste = new Playliste("", 0, 0);
+    private Sang afspilletSang;
+    private static MediaPlayer mediaPlayer;
+    private static final String playlisteOgSangFil = "PlaylisterOgSang.dat";
 
-    public void initialize() {
+
+
+    public void initialize() throws IOException, ClassNotFoundException {
+
+        volumeSlider.setValue(50);
+        volumeSlider.valueProperty().addListener((obs, gammel, ny) -> {
+            if (mediaPlayer != null) mediaPlayer.setVolume(ny.doubleValue() / 100);
+        });
+
         sangKolonne.setCellValueFactory(new PropertyValueFactory<Sang, String>("sangTitel"));
         kunstnerKolonne.setCellValueFactory(new PropertyValueFactory<Sang, String>("sangKunstner"));
-        sangTidKolonne.setCellValueFactory(new PropertyValueFactory<Sang, Integer>("sangTid"));
-
+        sangTidKolonne.setCellValueFactory(data -> new SimpleStringProperty(formaterTid(data.getValue().getSangTid())));
 
         playlisteNavnKolonne.setCellValueFactory(new PropertyValueFactory<Playliste, String>("playlisteNavn"));
-        playlisteTidKolonne.setCellValueFactory(new PropertyValueFactory<Playliste, Integer>("samlagtTid"));
         playlisteAntalSangeKolonne.setCellValueFactory(new PropertyValueFactory<Playliste, Integer>("antalSange"));
+
+        playlisteTidKolonne.setCellValueFactory(data -> new SimpleStringProperty(formaterTid(data.getValue().getSamlagtTid())));
         playlisteSangeKolonne.setCellValueFactory(new PropertyValueFactory<PlaylisteSange, String>("sangInfoPlayliste"));
-
-        sangObsListe.add(new Sang("Baby", "Justin Bieber", 223, "12"));
-
 
         playlisteTableview.setItems(playlisteObsListe);
         sangeTableview.setItems(sangObsListe);
@@ -139,6 +146,56 @@ public class MyTunesController {
                 playlistSangeTableview.setItems(valgt.getSange());
             }
         });
+
+        MenuItem miOp = new MenuItem("Flyt op");
+        MenuItem miNed = new MenuItem("Flyt ned");
+        miOp.setOnAction(e -> flytOp());
+        miNed.setOnAction(e -> flytNed());
+        playlistSangeTableview.setContextMenu(new ContextMenu(miOp, miNed));
+
+        // Vi bruger setCellFactory her i stedet for setCellValueFactory, fordi det er her, vi bestemmer, hvordan cellen vises (nummer foran teksten).
+
+        playlisteSangeKolonne.setCellFactory(col -> new TableCell<PlaylisteSange, String>() {
+            protected void updateItem(String tekst, boolean tom) {
+                super.updateItem(tekst, tom);
+                if (tom || tekst == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    setText((getIndex() + 1) + ". " + tekst);
+                }
+            }
+        });
+
+        try {
+            læs();
+        } catch (Exception e) {
+            System.out.println("Kunne ikke læse: " + e.getMessage());
+        }
+    }
+
+    public void gem() throws IOException {
+        for (Playliste p : playlisteObsListe) p.forGem();
+        ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(playlisteOgSangFil));
+        outputStream.writeInt(sangObsListe.size());
+        for (Sang s : sangObsListe) outputStream.writeObject(s);
+        outputStream.writeInt(playlisteObsListe.size());
+        for (Playliste p : playlisteObsListe) outputStream.writeObject(p);
+        outputStream.close();
+    }
+
+    public void læs() throws IOException, ClassNotFoundException {
+        File fil = new File(playlisteOgSangFil);
+        if (!fil.exists()) return;
+        ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fil));
+        int antalSange = objectInputStream.readInt();
+        for (int i = 0; i < antalSange; i++) sangObsListe.add((Sang) objectInputStream.readObject());
+        int antalPlaylister = objectInputStream.readInt();
+        for (int i = 0; i < antalPlaylister; i++) playlisteObsListe.add((Playliste) objectInputStream.readObject());
+        objectInputStream.close();
+
+        for (Playliste p : playlisteObsListe) p.efterLæs();
+
     }
 
     @FXML
@@ -158,8 +215,6 @@ public class MyTunesController {
 
         new SangManage(this).tilføjSang();;
     }
-
-
 
     @FXML
     void næsteKnap(ActionEvent event) {
@@ -184,8 +239,6 @@ public class MyTunesController {
 
     }
 
-
-
     @FXML
     void sletPlayliste(ActionEvent event) {
 
@@ -193,7 +246,6 @@ public class MyTunesController {
         if (valgt != null) {
             playlisteObsListe.remove(valgt);
         }
-
     }
 
     @FXML
@@ -203,30 +255,36 @@ public class MyTunesController {
         if (valgt != null) {
             sangObsListe.remove(valgt);
         }
-
     }
 
     @FXML
     void sletSangPlaylist(ActionEvent event) {
-
+        PlaylisteSange valgt = playlistSangeTableview.getSelectionModel().getSelectedItem();
+        if (valgt != null) {
+            playlisteTableview.getSelectionModel().getSelectedItem().getSange().remove(valgt);
+        }
     }
-
-    private static MediaPlayer mediaPlayer;
 
     @FXML
     void startPauseKnap(ActionEvent event) {
         Sang s = sangeTableview.getSelectionModel().getSelectedItem();
         if (s == null) return;
-        try {
-            Media lyd = new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil())));
-            mediaPlayer = new MediaPlayer(lyd);
-            mediaPlayer.seek(mediaPlayer.getStartTime());
-            mediaPlayer.play();
 
+        try {
+            if (s != afspilletSang) {
+                if (mediaPlayer != null) mediaPlayer.stop();
+                mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
+                mediaPlayer.setVolume(volumeSlider.getValue() / 100);
+                afspilletSang = s;
+            }
+            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+                mediaPlayer.pause();
+            else mediaPlayer.play();
         } catch (Exception e) {
             System.out.println("Fejl: " + e.getMessage());
         }
     }
+
     @FXML
     void sangHøjreKlik(MouseEvent mouseEvent) {
 
@@ -242,6 +300,8 @@ public class MyTunesController {
                     menu.hide();
 
                 });
+
+                //en sekundær menu viser playlisterne som sangen kan tilføjes til.
                 for (Playliste p : playlisteObsListe) {
                     MenuItem item = new MenuItem(p.getPlaylisteNavn());
                     item.setOnAction(event -> {
@@ -265,18 +325,50 @@ public class MyTunesController {
             menu.hide();
         }
     }
+    private void redigerLinjeSang (Sang s){
 
-            private void redigerLinjeSang (Sang s){
+        new SangManage(this).redigerSang(s);
 
-                new SangManage(this).redigerSang(s);
+    }
 
-            }
+    private void redigerLinjePlayliste (Playliste p){
 
-            private void redigerLinjePlayliste (Playliste p){
+        new PlaylisteManage(this, p).redigerSang(p);
 
-                new PlaylisteManage(this, p).redigerSang(p);
+    }
 
-
-            }
-
+    //metoder som kaldes når man højreklikker på en sang i en playliste
+    void flytOp() {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i > 0) {
+            Collections.swap(playlistSangeTableview.getItems(), i, i - 1);
+            playlistSangeTableview.getSelectionModel().select(i - 1);
         }
+    }
+
+    void flytNed() {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
+            Collections.swap(playlistSangeTableview.getItems(), i, i + 1);
+            playlistSangeTableview.getSelectionModel().select(i + 1);
+        }
+    }
+
+    public void tilføjSangTilListe(Sang s) {
+        sangObsListe.add(s);
+    }
+
+    public ObservableList<Playliste> getPlaylister() {
+        return playlisteObsListe;
+    }
+
+    public void opdaterTabeller() {
+        playlisteTableview.refresh();
+        sangeTableview.refresh();
+    }
+
+    private String formaterTid(int sek) {
+        return sek / 60 + ":" + String.format("%02d", sek % 60);
+    }
+
+}

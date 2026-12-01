@@ -8,9 +8,10 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class MyTunesMain extends Application {
+    FXMLLoader fxmlLoader;
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MyTunesMain.class.getResource("mytunes-view.fxml"));
+        fxmlLoader = new FXMLLoader(MyTunesMain.class.getResource("mytunes-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("MyTunes");
         stage.setScene(scene);
@@ -18,5 +19,11 @@ public class MyTunesMain extends Application {
     }
     public static void main(String[] args) {
         launch();
+    }
+
+    @Override
+    public void stop() throws IOException {
+        MyTunesController c = fxmlLoader.getController();
+        c.gem();
     }
 }

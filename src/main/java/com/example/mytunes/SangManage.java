@@ -29,7 +29,7 @@ public class SangManage extends Dialogvindue {
         dialogvindue.setHeaderText("Ny sang");
         dialogvindue.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
-        playlisteComboBox = new ComboBox<>(myTunesController.playlisteObsListe);
+        playlisteComboBox = new ComboBox<>(myTunesController.getPlaylister());
         genreComboBox.getItems().addAll("POP", "Rock", "Country", "techno");
         genreComboBox.setPromptText("Vælg genre");
         mp3felt.setEditable(false);
@@ -43,6 +43,8 @@ public class SangManage extends Dialogvindue {
         mp3knap.setOnAction(e -> {
             FileChooser fc = new FileChooser();
             fc.setInitialDirectory(new File("src/main/resources/com/example/mytunes/MP3"));
+            FileChooser.ExtensionFilter lydFilter = new FileChooser.ExtensionFilter("lydFilter", "*.mp3", "*.wav");
+            fc.getExtensionFilters().add(lydFilter);
             File valgt = fc.showOpenDialog(mp3knap.getScene().getWindow());
             if (valgt != null) {
                 mp3felt.setText(valgt.getName());
@@ -55,15 +57,18 @@ public class SangManage extends Dialogvindue {
         if (knap.isPresent() && knap.get() == ButtonType.OK) {
             try {
 
-                Playliste valgtPlayliste = playlisteComboBox.getValue();
                 int tid = Integer.parseInt(tidsfelt.getText());
-                valgtPlayliste.setTid(tid);
                 Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText());
-                myTunesController.sangObsListe.add(ny);
-                valgtPlayliste.tilføjSang(ny);
-                valgtPlayliste.antalSangePlus();
-                valgtPlayliste.TidPlus();
-                myTunesController.playlisteTableview.refresh();
+                myTunesController.tilføjSangTilListe(ny);
+
+                Playliste valgtPlayliste = playlisteComboBox.getValue();
+                if (valgtPlayliste != null) {
+                    valgtPlayliste.setTid(tid);
+                    valgtPlayliste.tilføjSang(ny);
+                    valgtPlayliste.antalSangePlus();
+                    valgtPlayliste.TidPlus();
+                    myTunesController.opdaterTabeller();
+                }
 
             } catch (NumberFormatException e) {
                 System.out.println("tid skal være et helt tal");
@@ -109,6 +114,8 @@ public class SangManage extends Dialogvindue {
         mp3knap.setOnAction(e -> {
             FileChooser fc = new FileChooser();
             fc.setInitialDirectory(new File("src/main/resources/com/example/mytunes/MP3"));
+            FileChooser.ExtensionFilter lydFilter = new FileChooser.ExtensionFilter("lydFilter", "*.mp3", "*.wav");
+            fc.getExtensionFilters().add(lydFilter);
             File valgt = fc.showOpenDialog(dialogvindue.getDialogPane().getScene().getWindow());
             if (valgt != null) {
                 mp3felt.setText(valgt.getName());
