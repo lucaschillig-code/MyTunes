@@ -106,6 +106,7 @@ public class MyTunesController {
 
     @FXML
     private Slider volumeSlider;
+
     ContextMenu menu = new ContextMenu();
     boolean højreKlikCheck = true;
     private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
@@ -117,11 +118,9 @@ public class MyTunesController {
     Playliste playliste = new Playliste("", 0, 0);
     private Sang afspilletSang;
     private static MediaPlayer mediaPlayer;
-    private static final String playlisteOgSangFil = "PlaylisterOgSang.dat";
+    Logger logger;
 
-
-
-    public void initialize() throws IOException, ClassNotFoundException {
+    public void initialize() {
 
         volumeSlider.setValue(50);
         volumeSlider.valueProperty().addListener((obs, gammel, ny) -> {
@@ -168,51 +167,27 @@ public class MyTunesController {
         });
 
         try {
-            læs();
+            læsData();
         } catch (Exception e) {
             System.out.println("Kunne ikke læse: " + e.getMessage());
         }
     }
 
-    public void gem() throws IOException {
-        for (Playliste p : playlisteObsListe) p.forGem();
-        ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(playlisteOgSangFil));
-        outputStream.writeInt(sangObsListe.size());
-        for (Sang s : sangObsListe) outputStream.writeObject(s);
-        outputStream.writeInt(playlisteObsListe.size());
-        for (Playliste p : playlisteObsListe) outputStream.writeObject(p);
-        outputStream.close();
-    }
-
-    public void læs() throws IOException, ClassNotFoundException {
-        File fil = new File(playlisteOgSangFil);
-        if (!fil.exists()) return;
-        ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream(fil));
-        int antalSange = objectInputStream.readInt();
-        for (int i = 0; i < antalSange; i++) sangObsListe.add((Sang) objectInputStream.readObject());
-        int antalPlaylister = objectInputStream.readInt();
-        for (int i = 0; i < antalPlaylister; i++) playlisteObsListe.add((Playliste) objectInputStream.readObject());
-        objectInputStream.close();
-
-        for (Playliste p : playlisteObsListe) p.efterLæs();
-
-    }
-
     @FXML
     void forrigeKnap(ActionEvent event) {
+    }
 
+    public void læsData() throws IOException, ClassNotFoundException {
+        new Logger(this).læs();
     }
 
     @FXML
     void nyPlayliste(ActionEvent event) {
-
         new PlaylisteManage(this, playliste).tilføjPlayliste();
-
     }
 
     @FXML
     void nySang(ActionEvent event) {
-
         new SangManage(this).tilføjSang();;
     }
 
@@ -223,25 +198,20 @@ public class MyTunesController {
 
     @FXML
     void redigerPlayliste(ActionEvent event) {
-
         Playliste p = playlisteTableview.getSelectionModel().getSelectedItem();
         if (p != null)
             redigerLinjePlayliste(p);
-
     }
 
     @FXML
     void redigerSang(ActionEvent event) {
-
         Sang s = sangeTableview.getSelectionModel().getSelectedItem();
         if (s != null)
             redigerLinjeSang(s);
-
     }
 
     @FXML
     void sletPlayliste(ActionEvent event) {
-
         Playliste valgt = playlisteTableview.getSelectionModel().getSelectedItem();
         if (valgt != null) {
             playlisteObsListe.remove(valgt);
@@ -250,7 +220,6 @@ public class MyTunesController {
 
     @FXML
     void sletSang(ActionEvent event) {
-
         Sang valgt = sangeTableview.getSelectionModel().getSelectedItem();
         if (valgt != null) {
             sangObsListe.remove(valgt);
@@ -287,7 +256,6 @@ public class MyTunesController {
 
     @FXML
     void sangHøjreKlik(MouseEvent mouseEvent) {
-
 
         if (mouseEvent.getButton() == MouseButton.SECONDARY /*&& højreKlikCheck*/) {
             if (sangeTableview.getSelectionModel().getSelectedItem() != null) {
@@ -326,15 +294,11 @@ public class MyTunesController {
         }
     }
     private void redigerLinjeSang (Sang s){
-
         new SangManage(this).redigerSang(s);
-
     }
 
     private void redigerLinjePlayliste (Playliste p){
-
-        new PlaylisteManage(this, p).redigerSang(p);
-
+        new PlaylisteManage(this, p).redigerPlayliste(p);
     }
 
     //metoder som kaldes når man højreklikker på en sang i en playliste
@@ -362,6 +326,10 @@ public class MyTunesController {
         return playlisteObsListe;
     }
 
+    public ObservableList<Sang> getSange() {
+        return sangObsListe;
+    }
+
     public void opdaterTabeller() {
         playlisteTableview.refresh();
         sangeTableview.refresh();
@@ -370,5 +338,4 @@ public class MyTunesController {
     private String formaterTid(int sek) {
         return sek / 60 + ":" + String.format("%02d", sek % 60);
     }
-
 }
