@@ -9,6 +9,7 @@ import java.io.IOException;
 
 public class MyTunesMain extends Application {
     FXMLLoader fxmlLoader;
+
     @Override
     public void start(Stage stage) throws IOException {
         fxmlLoader = new FXMLLoader(MyTunesMain.class.getResource("mytunes-view.fxml"));
@@ -24,6 +25,8 @@ public class MyTunesMain extends Application {
     @Override
     public void stop() throws IOException {
         MyTunesController c = fxmlLoader.getController();
-        c.gem();
+        Logger l = new Logger(c);
+        l.gem();
+
     }
 }

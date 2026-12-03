@@ -43,10 +43,10 @@ public PlaylisteManage(MyTunesController myTunesController, Playliste playliste)
 
     }
 
-    public void redigerSang(Playliste p) {
+    public void redigerPlayliste(Playliste p) {
         Dialog<ButtonType> dialogvindue = new Dialog();
-        dialogvindue.setTitle("Rediger person");
-        dialogvindue.setHeaderText("Person");
+        dialogvindue.setTitle("Rediger Playliste");
+        dialogvindue.setHeaderText("Playliste");
         dialogvindue.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
         VBox box = new VBox(titelfelt);
         dialogvindue.getDialogPane().setContent(box);
