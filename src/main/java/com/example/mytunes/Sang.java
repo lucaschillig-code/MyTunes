@@ -1,5 +1,7 @@
 package com.example.mytunes;
 
+import javafx.scene.image.ImageView;
+
 import java.io.Serializable;
 
 public class Sang implements Serializable {
@@ -9,12 +11,16 @@ public class Sang implements Serializable {
     private String sangKunstner;
     private int sangTid;
     private String mp3fil;
+    private String sangBilledeFilNavn;
 
-    public Sang(String sangTitel, String sangKunstner, int sangTid, String mp3fil) {
+    private transient ImageView billede;
+
+    public Sang(String sangTitel, String sangKunstner, int sangTid, String mp3fil, String sangBilledeFilNavn) {
         this.sangTitel = sangTitel;
         this.sangKunstner = sangKunstner;
         this.sangTid = sangTid;
         this.mp3fil = mp3fil;
+        this.sangBilledeFilNavn = sangBilledeFilNavn;
     }
 
 
@@ -51,4 +57,5 @@ public class Sang implements Serializable {
         return sangTid;
     }
 
+    public String getSangBillede(){return sangBilledeFilNavn;}
 }

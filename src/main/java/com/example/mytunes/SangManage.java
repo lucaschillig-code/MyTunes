@@ -18,6 +18,8 @@ public class SangManage extends Dialogvindue {
     private TextField tidsfelt = new TextField();
     private TextField mp3felt = new TextField();
     private TextField kunstnerfelt = new TextField();
+    private TextField billedefelt = new TextField();
+    private File billedeValg;
 
     public SangManage(MyTunesController myTunesController) {
         this.myTunesController = myTunesController;
@@ -58,7 +60,7 @@ public class SangManage extends Dialogvindue {
             try {
 
                 int tid = Integer.parseInt(tidsfelt.getText());
-                Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText());
+                Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText(),billedefelt.getText());
                 myTunesController.tilføjSangTilListe(ny);
 
                 Playliste valgtPlayliste = playlisteComboBox.getValue();
@@ -109,7 +111,14 @@ public class SangManage extends Dialogvindue {
         tidsfelt.setText(String.valueOf(s.getSangTid()));
         mp3felt.setText(s.getMp3fil());
         mp3felt.setEditable(false);
-
+        mp3felt.setText(s.getMp3fil());
+        mp3felt.setEditable(false);
+        FileChooser billedefilechooser = new FileChooser();
+        Button b = new Button("Vælg billede");
+        b.setOnAction(event1 -> {
+            billedefilechooser.setInitialDirectory(new File("src/main/resources/com/example/tableviewelev"));
+            billedeValg = billedefilechooser.showOpenDialog(b.getScene().getWindow());
+        });
         Button mp3knap = new Button("Vælg fil");
         mp3knap.setOnAction(e -> {
             FileChooser fc = new FileChooser();
@@ -122,7 +131,7 @@ public class SangManage extends Dialogvindue {
             }
         });
 
-        VBox box = new VBox(10, titelfelt, kunstnerfelt, tidsfelt, new HBox(5, mp3felt, mp3knap));
+        VBox box = new VBox(10, titelfelt, kunstnerfelt, tidsfelt, new HBox(5, mp3felt, mp3knap),new HBox(5, mp3felt, mp3knap));
         dialogvindue.getDialogPane().setContent(box);
 
         Optional<ButtonType> knap = dialogvindue.showAndWait();
