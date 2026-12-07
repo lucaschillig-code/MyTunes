@@ -4,8 +4,16 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
+import org.jaudiotagger.audio.AudioFile;
+import org.jaudiotagger.audio.AudioFileIO;
+import org.jaudiotagger.audio.AudioHeader;
+import org.jaudiotagger.audio.exceptions.CannotReadException;
+import org.jaudiotagger.audio.exceptions.InvalidAudioFrameException;
+import org.jaudiotagger.audio.exceptions.ReadOnlyFileException;
+import org.jaudiotagger.tag.TagException;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Optional;
 
 public class SangManage extends Dialogvindue {
@@ -39,7 +47,7 @@ public class SangManage extends Dialogvindue {
        kunstnerfelt.setPromptText("Kunstner:");
         titelfelt.setPromptText("Titel:");
         playlisteComboBox.setPromptText("Vælg playliste");
-        tidsfelt.setPromptText("Varighed:");
+        tidsfelt.setEditable(false);
 
         Button mp3knap = new Button("Vælg fil");
         mp3knap.setOnAction(e -> {
@@ -49,6 +57,20 @@ public class SangManage extends Dialogvindue {
             fc.getExtensionFilters().add(lydFilter);
             File valgt = fc.showOpenDialog(mp3knap.getScene().getWindow());
             if (valgt != null) {
+                try {
+                    AudioFile lydfil = AudioFileIO.read(valgt);
+                    AudioHeader header = lydfil.getAudioHeader();
+
+                    int varighed = header.getTrackLength();
+
+                    tidsfelt.setText(String.valueOf(varighed));
+                    mp3felt.setText(valgt.getName());
+
+                } catch (CannotReadException | IOException | TagException | ReadOnlyFileException |
+                         InvalidAudioFrameException a)
+                {
+
+                }
                 mp3felt.setText(valgt.getName());
             }
         });

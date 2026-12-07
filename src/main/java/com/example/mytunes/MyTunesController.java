@@ -107,6 +107,12 @@ public class MyTunesController {
     @FXML
     private Slider volumeSlider;
 
+    @FXML
+    private Text sangNavnText;
+
+    @FXML
+    private Text kunstnerNavnText;
+
     ContextMenu menu = new ContextMenu();
     boolean højreKlikCheck = true;
     private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
@@ -139,6 +145,10 @@ public class MyTunesController {
 
         playlisteTableview.setItems(playlisteObsListe);
         sangeTableview.setItems(sangObsListe);
+        søgSangTekstfelt.textProperty().addListener((obs) -> {
+            søgSang();
+        });
+
 
         playlisteTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, valgt) -> {
             if (valgt != null) {
@@ -223,6 +233,9 @@ public class MyTunesController {
         Sang valgt = sangeTableview.getSelectionModel().getSelectedItem();
         if (valgt != null) {
             sangObsListe.remove(valgt);
+            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+                mediaPlayer.pause();
+
         }
     }
 
@@ -245,6 +258,7 @@ public class MyTunesController {
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
                 mediaPlayer.setVolume(volumeSlider.getValue() / 100);
                 afspilletSang = s;
+                visSangInfo(s);
             }
             if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
                 mediaPlayer.pause();
@@ -265,10 +279,12 @@ public class MyTunesController {
                     mediaPlayer = new MediaPlayer(lyd);
                     mediaPlayer.seek(mediaPlayer.getStartTime());
                     mediaPlayer.play();
+                    afspilletSang = s;
+                    visSangInfo(s);
                     menu.hide();
 
                 });
-
+                miTilføjTilPlayliste.getItems().clear();
                 //en sekundær menu viser playlisterne som sangen kan tilføjes til.
                 for (Playliste p : playlisteObsListe) {
                     MenuItem item = new MenuItem(p.getPlaylisteNavn());
@@ -293,6 +309,32 @@ public class MyTunesController {
             menu.hide();
         }
     }
+    private void søgSang()
+    {
+        String søgning = søgSangTekstfelt.getText();
+
+        ObservableList<Sang> resultat = FXCollections.observableArrayList();
+
+        for (Sang s : sangObsListe){
+            if(s.getSangTitel().contains(søgning) || s.getSangKunstner().contains(søgning))
+            {
+                resultat.add(s);
+            }
+
+        }
+        if (søgning.isEmpty())
+        {
+            sangeTableview.setItems(sangObsListe);
+        } else {
+            sangeTableview.setItems(resultat);
+        }
+    }
+
+    private void visSangInfo(Sang s) {
+        sangNavnText.setText(s.getSangTitel());
+        kunstnerNavnText.setText(s.getSangKunstner());
+    }
+
     private void redigerLinjeSang (Sang s){
         new SangManage(this).redigerSang(s);
     }
@@ -336,6 +378,6 @@ public class MyTunesController {
     }
 
     private String formaterTid(int sek) {
-        return sek / 60 + ":" + String.format("%02d", sek % 60);
+        return sek/60/60 + ":" + String.format("%02d", (sek / 60) % 60) + ":" + String.format("%02d", sek % 60);
     }
 }

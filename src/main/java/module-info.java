@@ -3,6 +3,7 @@ module com.example.mytunes {
     requires javafx.fxml;
     requires java.desktop;
     requires javafx.media;
+    requires jaudiotagger;
 
 
     opens com.example.mytunes to javafx.fxml;
