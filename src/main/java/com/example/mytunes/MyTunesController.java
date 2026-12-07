@@ -162,6 +162,14 @@ public class MyTunesController {
         miNed.setOnAction(e -> flytNed());
         playlistSangeTableview.setContextMenu(new ContextMenu(miOp, miNed));
 
+        sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
+            if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
+        });
+
+        playlistSangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
+            if (ny != null) sangeTableview.getSelectionModel().clearSelection();
+        });
+
         // Vi bruger setCellFactory her i stedet for setCellValueFactory, fordi det er her, vi bestemmer, hvordan cellen vises (nummer foran teksten).
 
         playlisteSangeKolonne.setCellFactory(col -> new TableCell<PlaylisteSange, String>() {
@@ -184,7 +192,21 @@ public class MyTunesController {
     }
 
     @FXML
+    void næsteKnap(ActionEvent event) {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
+            playlistSangeTableview.getSelectionModel().select(i + 1);
+            startPauseKnap(event);
+        }
+    }
+
+    @FXML
     void forrigeKnap(ActionEvent event) {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i > 0) {
+            playlistSangeTableview.getSelectionModel().select(i - 1);
+            startPauseKnap(event);
+        }
     }
 
     public void læsData() throws IOException, ClassNotFoundException {
@@ -199,11 +221,6 @@ public class MyTunesController {
     @FXML
     void nySang(ActionEvent event) {
         new SangManage(this).tilføjSang();;
-    }
-
-    @FXML
-    void næsteKnap(ActionEvent event) {
-
     }
 
     @FXML
@@ -235,7 +252,6 @@ public class MyTunesController {
             sangObsListe.remove(valgt);
             if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
                 mediaPlayer.pause();
-
         }
     }
 
@@ -249,20 +265,28 @@ public class MyTunesController {
 
     @FXML
     void startPauseKnap(ActionEvent event) {
-        Sang s = sangeTableview.getSelectionModel().getSelectedItem();
+        Sang s = null;
+        PlaylisteSange ps = playlistSangeTableview.getSelectionModel().getSelectedItem();
+        if (ps != null) s = ps.getSang();
+        if (s == null) s = sangeTableview.getSelectionModel().getSelectedItem();
         if (s == null) return;
 
         try {
             if (s != afspilletSang) {
                 if (mediaPlayer != null) mediaPlayer.stop();
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
-                mediaPlayer.setVolume(volumeSlider.getValue() / 100);
+                mediaPlayer.setVolume(50);
+                mediaPlayer.setOnEndOfMedia(() -> startKnapID.setText("▶"));
                 afspilletSang = s;
                 visSangInfo(s);
             }
-            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
                 mediaPlayer.pause();
-            else mediaPlayer.play();
+                startKnapID.setText("▶");
+            } else {
+                mediaPlayer.play();
+                startKnapID.setText("⏸");
+            }
         } catch (Exception e) {
             System.out.println("Fejl: " + e.getMessage());
         }
@@ -316,7 +340,7 @@ public class MyTunesController {
         ObservableList<Sang> resultat = FXCollections.observableArrayList();
 
         for (Sang s : sangObsListe){
-            if(s.getSangTitel().contains(søgning) || s.getSangKunstner().contains(søgning))
+            if(s.getSangTitel().toLowerCase().contains(søgning) || s.getSangKunstner().toLowerCase().contains(søgning))
             {
                 resultat.add(s);
             }
