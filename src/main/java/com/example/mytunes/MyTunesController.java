@@ -1,6 +1,10 @@
 package com.example.mytunes;
 
+import javafx.beans.InvalidationListener;
+import javafx.beans.Observable;
 import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -162,6 +166,22 @@ public class MyTunesController {
         miNed.setOnAction(e -> flytNed());
         playlistSangeTableview.setContextMenu(new ContextMenu(miOp, miNed));
 
+        tidSlider.valueProperty().addListener(new InvalidationListener() {
+            public void invalidated(Observable ov) {
+                if (tidSlider.isValueChanging()) {
+                    // multiply duration by percentage calculated by slider position
+                    mediaPlayer.seek(mediaPlayer.getTotalDuration().multiply(tidSlider.getValue() / 100.0));
+                }
+            }
+        });
+
+        tidSlider.valueProperty().addListener(new ChangeListener<Number>() {
+            public void changed(ObservableValue<? extends Number> ov,
+                                Number old_val, Number new_val) {
+                //pb.setProgress(new_val.doubleValue() / 100);
+            }
+        });
+
         // Vi bruger setCellFactory her i stedet for setCellValueFactory, fordi det er her, vi bestemmer, hvordan cellen vises (nummer foran teksten).
 
         playlisteSangeKolonne.setCellFactory(col -> new TableCell<PlaylisteSange, String>() {
@@ -316,7 +336,7 @@ public class MyTunesController {
         ObservableList<Sang> resultat = FXCollections.observableArrayList();
 
         for (Sang s : sangObsListe){
-            if(s.getSangTitel().contains(søgning) || s.getSangKunstner().contains(søgning))
+            if(s.getSangTitel().toLowerCase().contains(søgning) || s.getSangKunstner().toLowerCase().contains(søgning))
             {
                 resultat.add(s);
             }
