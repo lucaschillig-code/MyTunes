@@ -151,7 +151,16 @@
                               <Button fx:id="næsteKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#næsteKnap" prefHeight="21.0" prefWidth="53.0" text="Næstesang" translateX="100.0" />
                            </children>
                         </HBox>
-                        <Slider fx:id="tidSlider" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Slider fx:id="tidSlider" maxHeight="1.7976931348623157E308" maxWidth="270.0" minWidth="270.0" prefHeight="16.0" prefWidth="270.0" />
+                              <Text fx:id="tidText" strokeType="OUTSIDE" strokeWidth="0.0">
+                                 <HBox.margin>
+                                    <Insets top="16.0" />
+                                 </HBox.margin>
+                              </Text>
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                </children>
@@ -159,7 +168,16 @@
                   <Insets right="10.0" />
                </padding>
             </HBox>
-            <Slider fx:id="volumeSlider" prefHeight="63.0" prefWidth="185.0" translateX="360.0" />
+            <HBox prefHeight="100.0" prefWidth="200.0" translateX="380.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Vol:" translateY="3.0">
+                     <HBox.margin>
+                        <Insets top="22.0" />
+                     </HBox.margin>
+                  </Text>
+                  <Slider fx:id="volumeSlider" prefHeight="63.0" prefWidth="134.0" translateX="10.0" translateY="3.0" />
+               </children>
+            </HBox>
          </children>
       </HBox>
    </children>

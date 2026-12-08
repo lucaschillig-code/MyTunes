@@ -78,6 +78,9 @@ public class MyTunesController {
     public TableView<Sang> sangeTableview;
 
     @FXML
+    private Text tidText;
+
+    @FXML
     private Text sangeTitel;
 
     @FXML
@@ -290,6 +293,7 @@ public class MyTunesController {
             if (s != afspilletSang) {
                 if (mediaPlayer != null) mediaPlayer.stop();
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
+                tilføjTidListener();
                 mediaPlayer.setVolume(50);
                 mediaPlayer.setOnEndOfMedia(() -> startKnapID.setText("▶"));
                 afspilletSang = s;
@@ -316,6 +320,7 @@ public class MyTunesController {
                 miSpilSang.setOnAction(event -> {
                     Media lyd = new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil())));
                     mediaPlayer = new MediaPlayer(lyd);
+                    tilføjTidListener();
                     mediaPlayer.seek(mediaPlayer.getStartTime());
                     mediaPlayer.play();
                     afspilletSang = s;
@@ -365,7 +370,17 @@ public class MyTunesController {
             sangeTableview.setItems(resultat);
         }
     }
+    private void tilføjTidListener() {
+        mediaPlayer.currentTimeProperty().addListener((obs, gammel, ny) -> {
 
+            if (!tidSlider.isValueChanging()) {
+                tidSlider.setValue(ny.toSeconds() /
+                        mediaPlayer.getTotalDuration().toSeconds() * 100);
+            }
+
+            tidText.setText(formaterTid((int) ny.toSeconds()));
+        });
+    }
     private void visSangInfo(Sang s) {
         sangNavnText.setText(s.getSangTitel());
         kunstnerNavnText.setText(s.getSangKunstner());
