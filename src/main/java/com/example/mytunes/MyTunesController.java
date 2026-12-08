@@ -113,14 +113,13 @@ public class MyTunesController {
     boolean højreKlikCheck = true;
     private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
     private final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
-    MenuItem miSpilSang = new MenuItem("Afspil sang");
+    MenuItem miSpilSang = new MenuItem("Afspil");
     Menu miTilføjTilPlayliste = new Menu("Tilføj til playliste");
     MenuItem miRedigerSang = new MenuItem("Rediger sang");
     MenuItem miSletSang = new MenuItem("Slet sang");
     Playliste playliste = new Playliste("", 0, 0);
     private Sang afspilletSang;
     private static MediaPlayer mediaPlayer;
-    Logger logger;
 
     public void initialize() {
 
@@ -153,10 +152,11 @@ public class MyTunesController {
 
         MenuItem miOp = new MenuItem("Flyt op");
         MenuItem miNed = new MenuItem("Flyt ned");
+        MenuItem miStart = new MenuItem("Afspil");
         miOp.setOnAction(e -> flytOp());
         miNed.setOnAction(e -> flytNed());
-        playlistSangeTableview.setContextMenu(new ContextMenu(miOp, miNed));
-
+        miStart.setOnAction(e -> startPauseKnap(e));
+        playlistSangeTableview.setContextMenu(new ContextMenu(miStart, miOp, miNed));
         sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
             if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
         });
@@ -166,7 +166,6 @@ public class MyTunesController {
         });
 
         // Vi bruger setCellFactory her i stedet for setCellValueFactory, fordi det er her, vi bestemmer, hvordan cellen vises (nummer foran teksten).
-
         playlisteSangeKolonne.setCellFactory(col -> new TableCell<PlaylisteSange, String>() {
             protected void updateItem(String tekst, boolean tom) {
                 super.updateItem(tekst, tom);
