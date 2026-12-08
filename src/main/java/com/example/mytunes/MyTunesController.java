@@ -4,19 +4,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-
 import javafx.scene.text.Text;
-
 import java.io.*;
 import java.util.Collections;
 
@@ -148,7 +144,6 @@ public class MyTunesController {
         søgSangTekstfelt.textProperty().addListener((obs) -> {
             søgSang();
         });
-
 
         playlisteTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, valgt) -> {
             if (valgt != null) {
@@ -306,7 +301,6 @@ public class MyTunesController {
                     afspilletSang = s;
                     visSangInfo(s);
                     menu.hide();
-
                 });
                 miTilføjTilPlayliste.getItems().clear();
                 //en sekundær menu viser playlisterne som sangen kan tilføjes til.
@@ -336,7 +330,6 @@ public class MyTunesController {
     private void søgSang()
     {
         String søgning = søgSangTekstfelt.getText();
-
         ObservableList<Sang> resultat = FXCollections.observableArrayList();
 
         for (Sang s : sangObsListe){
@@ -344,7 +337,6 @@ public class MyTunesController {
             {
                 resultat.add(s);
             }
-
         }
         if (søgning.isEmpty())
         {

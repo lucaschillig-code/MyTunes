@@ -1,10 +1,6 @@
 package com.example.mytunes;
-
-import javafx.collections.ObservableList;
 import javafx.scene.control.*;
-import javafx.stage.FileChooser;
 
-import java.io.File;
 
 public abstract class Dialogvindue {
 
