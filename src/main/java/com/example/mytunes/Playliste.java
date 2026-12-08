@@ -75,6 +75,10 @@ public class Playliste implements Serializable {
         sange = FXCollections.observableArrayList(gemteSange);
     }
 
+    public void tilføjSang(Sang s) {
+        sange.add(new PlaylisteSange(s));
+    }
+
     public int antalSangePlus() {
         antalSange++;
         return antalSange;
@@ -83,10 +87,6 @@ public class Playliste implements Serializable {
     public int TidPlus() {
         samlagtTid += tid;
         return samlagtTid;
-    }
-
-    public void tilføjSang(Sang nysang) {
-        sange.add(new PlaylisteSange(nysang.getSangTitel() + " - " + nysang.getSangKunstner()));
     }
 
     @Override

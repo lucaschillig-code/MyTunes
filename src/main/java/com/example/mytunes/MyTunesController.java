@@ -8,19 +8,15 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-
 import javafx.scene.text.Text;
-
 import java.io.*;
 import java.util.Collections;
 
@@ -153,7 +149,6 @@ public class MyTunesController {
             søgSang();
         });
 
-
         playlisteTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, valgt) -> {
             if (valgt != null) {
                 playlistSangeTableview.setItems(valgt.getSange());
@@ -182,6 +177,14 @@ public class MyTunesController {
             }
         });
 
+        sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
+            if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
+        });
+
+        playlistSangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
+            if (ny != null) sangeTableview.getSelectionModel().clearSelection();
+        });
+
         // Vi bruger setCellFactory her i stedet for setCellValueFactory, fordi det er her, vi bestemmer, hvordan cellen vises (nummer foran teksten).
 
         playlisteSangeKolonne.setCellFactory(col -> new TableCell<PlaylisteSange, String>() {
@@ -204,7 +207,21 @@ public class MyTunesController {
     }
 
     @FXML
+    void næsteKnap(ActionEvent event) {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
+            playlistSangeTableview.getSelectionModel().select(i + 1);
+            startPauseKnap(event);
+        }
+    }
+
+    @FXML
     void forrigeKnap(ActionEvent event) {
+        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        if (i > 0) {
+            playlistSangeTableview.getSelectionModel().select(i - 1);
+            startPauseKnap(event);
+        }
     }
 
     public void læsData() throws IOException, ClassNotFoundException {
@@ -219,11 +236,6 @@ public class MyTunesController {
     @FXML
     void nySang(ActionEvent event) {
         new SangManage(this).tilføjSang();;
-    }
-
-    @FXML
-    void næsteKnap(ActionEvent event) {
-
     }
 
     @FXML
@@ -255,7 +267,6 @@ public class MyTunesController {
             sangObsListe.remove(valgt);
             if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
                 mediaPlayer.pause();
-
         }
     }
 
@@ -269,20 +280,28 @@ public class MyTunesController {
 
     @FXML
     void startPauseKnap(ActionEvent event) {
-        Sang s = sangeTableview.getSelectionModel().getSelectedItem();
+        Sang s = null;
+        PlaylisteSange ps = playlistSangeTableview.getSelectionModel().getSelectedItem();
+        if (ps != null) s = ps.getSang();
+        if (s == null) s = sangeTableview.getSelectionModel().getSelectedItem();
         if (s == null) return;
 
         try {
             if (s != afspilletSang) {
                 if (mediaPlayer != null) mediaPlayer.stop();
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
-                mediaPlayer.setVolume(volumeSlider.getValue() / 100);
+                mediaPlayer.setVolume(50);
+                mediaPlayer.setOnEndOfMedia(() -> startKnapID.setText("▶"));
                 afspilletSang = s;
                 visSangInfo(s);
             }
-            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
                 mediaPlayer.pause();
-            else mediaPlayer.play();
+                startKnapID.setText("▶");
+            } else {
+                mediaPlayer.play();
+                startKnapID.setText("⏸");
+            }
         } catch (Exception e) {
             System.out.println("Fejl: " + e.getMessage());
         }
@@ -302,7 +321,6 @@ public class MyTunesController {
                     afspilletSang = s;
                     visSangInfo(s);
                     menu.hide();
-
                 });
                 miTilføjTilPlayliste.getItems().clear();
                 //en sekundær menu viser playlisterne som sangen kan tilføjes til.
@@ -332,7 +350,6 @@ public class MyTunesController {
     private void søgSang()
     {
         String søgning = søgSangTekstfelt.getText();
-
         ObservableList<Sang> resultat = FXCollections.observableArrayList();
 
         for (Sang s : sangObsListe){
@@ -340,7 +357,6 @@ public class MyTunesController {
             {
                 resultat.add(s);
             }
-
         }
         if (søgning.isEmpty())
         {

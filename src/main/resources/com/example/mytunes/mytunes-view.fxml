@@ -147,7 +147,7 @@
                         <HBox prefHeight="29.0" prefWidth="297.0">
                            <children>
                               <Button fx:id="forrigeKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#forrigeKnap" prefHeight="20.0" prefWidth="55.0" text="Forrige sang" />
-                              <Button fx:id="startKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#startPauseKnap" prefHeight="21.0" prefWidth="54.0" text="Pause" translateX="50.0" />
+                              <Button fx:id="startKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#startPauseKnap" prefHeight="21.0" prefWidth="54.0" text="▶" translateX="50.0" />
                               <Button fx:id="næsteKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#næsteKnap" prefHeight="21.0" prefWidth="53.0" text="Næstesang" translateX="100.0" />
                            </children>
                         </HBox>
