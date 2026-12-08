@@ -11,16 +11,14 @@ public class Sang implements Serializable {
     private String sangKunstner;
     private int sangTid;
     private String mp3fil;
-    private String sangBilledeFilNavn;
 
     private transient ImageView billede;
 
-    public Sang(String sangTitel, String sangKunstner, int sangTid, String mp3fil, String sangBilledeFilNavn) {
+    public Sang(String sangTitel, String sangKunstner, int sangTid, String mp3fil) {
         this.sangTitel = sangTitel;
         this.sangKunstner = sangKunstner;
         this.sangTid = sangTid;
         this.mp3fil = mp3fil;
-        this.sangBilledeFilNavn = sangBilledeFilNavn;
     }
 
 
@@ -56,6 +54,4 @@ public class Sang implements Serializable {
     public int getSangTid() {
         return sangTid;
     }
-
-    public String getSangBillede(){return sangBilledeFilNavn;}
 }

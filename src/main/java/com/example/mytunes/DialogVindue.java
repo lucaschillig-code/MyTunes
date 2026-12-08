@@ -2,7 +2,7 @@ package com.example.mytunes;
 import javafx.scene.control.*;
 
 
-public abstract class Dialogvindue {
+public abstract class DialogVindue {
 
     protected Dialog<ButtonType> dialog;
 

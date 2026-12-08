@@ -6,7 +6,7 @@ import javafx.scene.layout.VBox;
 
 import java.util.Optional;
 
-public class PlaylisteManage extends Dialogvindue{
+public class PlaylisteManage extends DialogVindue{
 
     private MyTunesController myTunesController;
     private Playliste playliste;

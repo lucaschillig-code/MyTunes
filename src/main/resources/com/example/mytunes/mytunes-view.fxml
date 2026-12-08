@@ -64,29 +64,29 @@
       <HBox prefHeight="371.0" prefWidth="683.0">
          <children>
             <TableView fx:id="playlisteTableview" maxHeight="-Infinity" prefHeight="353.0" prefWidth="247.0">
-              <columns>
-                <TableColumn fx:id="playlisteNavnKolonne" prefWidth="102.9371280670166" text="Navn" />
-                <TableColumn fx:id="playlisteAntalSangeKolonne" prefWidth="78.56285858154297" text="Sange" />
+               <columns>
+                  <TableColumn fx:id="playlisteNavnKolonne" prefWidth="102.9371280670166" text="Navn" />
+                  <TableColumn fx:id="playlisteAntalSangeKolonne" prefWidth="78.56285858154297" text="Sange" />
                   <TableColumn fx:id="playlisteTidKolonne" prefWidth="49.49998474121094" text="Tid" />
-              </columns>
+               </columns>
                <HBox.margin>
                   <Insets left="5.0" right="5.0" />
                </HBox.margin>
             </TableView>
             <TableView fx:id="playlistSangeTableview" prefHeight="353.0" prefWidth="239.0">
-              <columns>
-                <TableColumn fx:id="playlisteSangeKolonne" prefWidth="233.0" text="Sange i playlist" />
-              </columns>
+               <columns>
+                  <TableColumn fx:id="playlisteSangeKolonne" prefWidth="233.0" text="Sange i playlist" />
+               </columns>
                <HBox.margin>
                   <Insets left="5.0" right="5.0" />
                </HBox.margin>
             </TableView>
             <TableView fx:id="sangeTableview" maxHeight="-Infinity" onMouseClicked="#sangHøjreKlik" prefHeight="353.0" prefWidth="273.0">
-              <columns>
-                <TableColumn fx:id="sangKolonne" prefWidth="104.51370239257812" text="Sang" />
-                <TableColumn fx:id="kunstnerKolonne" prefWidth="101.486328125" text="Kunster" />
+               <columns>
+                  <TableColumn fx:id="sangKolonne" prefWidth="104.51370239257812" text="Sang" />
+                  <TableColumn fx:id="kunstnerKolonne" prefWidth="101.486328125" text="Kunster" />
                   <TableColumn fx:id="sangTidKolonne" prefWidth="51.0" text="Tid" />
-              </columns>
+               </columns>
                <HBox.margin>
                   <Insets left="5.0" right="5.0" />
                </HBox.margin>
@@ -96,16 +96,16 @@
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <ButtonBar prefHeight="82.0" prefWidth="235.0">
-              <buttons>
-                <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" text="Ny" />
+               <buttons>
+                  <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" text="Ny" />
                   <Button fx:id="redigerPlaylisteID" mnemonicParsing="false" onAction="#redigerPlayliste" text="Rediger" />
                   <Button fx:id="sletPlaylisteID" mnemonicParsing="false" onAction="#sletPlayliste" text="Slet" />
-              </buttons>
+               </buttons>
             </ButtonBar>
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
-              <buttons>
-                <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" text="Slet" textAlignment="CENTER" translateX="-60.0" />
-              </buttons>
+               <buttons>
+                  <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" text="Slet" textAlignment="CENTER" translateX="-60.0" />
+               </buttons>
             </ButtonBar>
             <ButtonBar prefHeight="82.0" prefWidth="290.0">
                <buttons>
@@ -151,7 +151,16 @@
                               <Button fx:id="næsteKnapID" minHeight="-Infinity" mnemonicParsing="false" onAction="#næsteKnap" prefHeight="21.0" prefWidth="53.0" text="Næstesang" translateX="100.0" />
                            </children>
                         </HBox>
-                        <Slider fx:id="tidSlider" maxHeight="1.7976931348623157E308" maxWidth="270.0" minWidth="270.0" prefHeight="16.0" prefWidth="270.0" />
+                        <HBox prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Slider fx:id="tidSlider" maxHeight="1.7976931348623157E308" maxWidth="270.0" minWidth="270.0" prefHeight="16.0" prefWidth="270.0" />
+                              <Text fx:id="tidText" strokeType="OUTSIDE" strokeWidth="0.0">
+                                 <HBox.margin>
+                                    <Insets top="16.0" />
+                                 </HBox.margin>
+                              </Text>
+                           </children>
+                        </HBox>
                      </children>
                   </VBox>
                </children>

@@ -16,7 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 
-public class SangManage extends Dialogvindue {
+public class SangManage extends DialogVindue {
 
     private MyTunesController myTunesController;
 
@@ -26,8 +26,6 @@ public class SangManage extends Dialogvindue {
     private TextField tidsfelt = new TextField();
     private TextField mp3felt = new TextField();
     private TextField kunstnerfelt = new TextField();
-    private TextField billedefelt = new TextField();
-    private File billedeValg;
 
     public SangManage(MyTunesController myTunesController) {
         this.myTunesController = myTunesController;
@@ -82,7 +80,7 @@ public class SangManage extends Dialogvindue {
             try {
 
                 int tid = Integer.parseInt(tidsfelt.getText());
-                Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText(),billedefelt.getText());
+                Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText());
                 myTunesController.tilføjSangTilListe(ny);
 
                 Playliste valgtPlayliste = playlisteComboBox.getValue();
@@ -135,12 +133,6 @@ public class SangManage extends Dialogvindue {
         mp3felt.setEditable(false);
         mp3felt.setText(s.getMp3fil());
         mp3felt.setEditable(false);
-        FileChooser billedefilechooser = new FileChooser();
-        Button b = new Button("Vælg billede");
-        b.setOnAction(event1 -> {
-            billedefilechooser.setInitialDirectory(new File("src/main/resources/com/example/tableviewelev"));
-            billedeValg = billedefilechooser.showOpenDialog(b.getScene().getWindow());
-        });
         Button mp3knap = new Button("Vælg fil");
         mp3knap.setOnAction(e -> {
             FileChooser fc = new FileChooser();
