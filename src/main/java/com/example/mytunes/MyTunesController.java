@@ -169,18 +169,13 @@ public class MyTunesController {
         tidSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
                 if (tidSlider.isValueChanging()) {
-                    // multiply duration by percentage calculated by slider position
+                    // Ganger varighed med procenter beregnet af slider positionen
                     mediaPlayer.seek(mediaPlayer.getTotalDuration().multiply(tidSlider.getValue() / 100.0));
                 }
             }
         });
 
-        tidSlider.valueProperty().addListener(new ChangeListener<Number>() {
-            public void changed(ObservableValue<? extends Number> ov,
-                                Number old_val, Number new_val) {
-                //pb.setProgress(new_val.doubleValue() / 100);
-            }
-        });
+
 
         sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
             if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
@@ -211,6 +206,7 @@ public class MyTunesController {
     }
 
     @FXML
+    // Næste knap tager det objekt man har valgt også vælger den næste i rækken (og det gør den igennem tableviewet)
     void næsteKnap(ActionEvent event) {
         int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
         if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
@@ -220,6 +216,7 @@ public class MyTunesController {
     }
 
     @FXML
+    // Forrige knap tager det objekt man har valgt også vælger den forrige i rækken (og det gør den igennem tableviewet)
     void forrigeKnap(ActionEvent event) {
         int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
         if (i > 0) {
@@ -227,7 +224,7 @@ public class MyTunesController {
             startPauseKnap(event);
         }
     }
-
+    //den kalder logger klassen og køre læs metoden
     public void læsData() throws IOException, ClassNotFoundException {
         new Logger(this).læs();
     }
@@ -283,6 +280,11 @@ public class MyTunesController {
     }
 
     @FXML
+    /*
+    Tjekker hvilket tableview sangen ligger i og starter passende handling
+    vores start/pause knap som først tjekker om der er en sang der bliver afspillet lige nu
+    hvis der ikke er så afspiller den en sang ellers så pauser den sangen
+     */
     void startPauseKnap(ActionEvent event) {
         Sang s = null;
         PlaylisteSange ps = playlistSangeTableview.getSelectionModel().getSelectedItem();
@@ -313,6 +315,7 @@ public class MyTunesController {
     }
 
     @FXML
+    // laver en context menu der åbner med afspil sang, tilføj til playliste, rediger sang, slet sang.
     void sangHøjreKlik(MouseEvent mouseEvent) {
 
         if (mouseEvent.getButton() == MouseButton.SECONDARY /*&& højreKlikCheck*/) {
@@ -353,17 +356,19 @@ public class MyTunesController {
             menu.hide();
         }
     }
+    // håndtere søgning efter en sang
     private void søgSang()
     {
         String søgning = søgSangTekstfelt.getText();
         ObservableList<Sang> resultat = FXCollections.observableArrayList();
-
+        // går igennem alle sange i observable listen og putter dem i en ny observable liste som bliver vist i samme tabelvindue
         for (Sang s : sangObsListe){
             if(s.getSangTitel().toLowerCase().contains(søgning) || s.getSangKunstner().toLowerCase().contains(søgning))
             {
                 resultat.add(s);
             }
         }
+        //viser den originale observable liste ved tomt søgefelt
         if (søgning.isEmpty())
         {
             sangeTableview.setItems(sangObsListe);
@@ -371,9 +376,10 @@ public class MyTunesController {
             sangeTableview.setItems(resultat);
         }
     }
+    //det er en listener som bruges til tidslider og tid text når sangens afspilningstid ændre sig
     private void tilføjTidListener() {
         mediaPlayer.currentTimeProperty().addListener((obs, gammel, ny) -> {
-
+            //opdatere kun når man ikke trækker i slideren
             if (!tidSlider.isValueChanging()) {
                 tidSlider.setValue(ny.toSeconds() /
                         mediaPlayer.getTotalDuration().toSeconds() * 100);
@@ -396,14 +402,16 @@ public class MyTunesController {
     }
 
     //metoder som kaldes når man højreklikker på en sang i en playliste
+    //finder sangen i listen og bytter plads med sang minus 1 i tabelviewet
     void flytOp() {
         int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
         if (i > 0) {
             Collections.swap(playlistSangeTableview.getItems(), i, i - 1);
+            //rykker selected med den rykkede sang
             playlistSangeTableview.getSelectionModel().select(i - 1);
         }
     }
-
+    //gør det samme bare omvendt
     void flytNed() {
         int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
         if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
@@ -428,7 +436,7 @@ public class MyTunesController {
         playlisteTableview.refresh();
         sangeTableview.refresh();
     }
-
+    // viser timer : minutter : sekunder
     private String formaterTid(int sek) {
         return sek/60/60 + ":" + String.format("%02d", (sek / 60) % 60) + ":" + String.format("%02d", sek % 60);
     }
