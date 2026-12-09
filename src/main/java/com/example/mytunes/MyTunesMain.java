@@ -7,8 +7,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+//Denne klasse styrer begyndelsen af programmet
 public class MyTunesMain extends Application {
-    FXMLLoader fxmlLoader;
+    private FXMLLoader fxmlLoader;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -22,6 +23,7 @@ public class MyTunesMain extends Application {
         launch();
     }
 
+    //Stop starter så snart programmet bliver lukket og kalder en metode i Logger som gemmer alt data som er serializable
     @Override
     public void stop() throws IOException {
         MyTunesController c = fxmlLoader.getController();
