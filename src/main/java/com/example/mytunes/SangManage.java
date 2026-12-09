@@ -16,6 +16,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 
+//Denne klasser håndtere alle metoder som skal udføres med Sang klassen
 public class SangManage extends DialogVindue {
 
     private MyTunesController myTunesController;
@@ -30,7 +31,7 @@ public class SangManage extends DialogVindue {
     public SangManage(MyTunesController myTunesController) {
         this.myTunesController = myTunesController;
     }
-
+    //Åbner et dialogvindue til at tilføje sange til sangelisten og/eller direkte ind i en eksisterende playliste
     public void tilføjSang() {
         Dialog<ButtonType> dialogvindue = new Dialog<>();
         dialogvindue.setTitle("Tilføj sang");
@@ -118,7 +119,7 @@ public class SangManage extends DialogVindue {
     void gem() {
 
     }
-
+    //Opretter et dialogvindue til at redigere in en nuværende sang ved hjælp af setters og getters for hvert felt.
     public void redigerSang(Sang s) {
 
         Dialog<ButtonType> dialogvindue = new Dialog<>();

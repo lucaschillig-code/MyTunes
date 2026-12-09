@@ -116,17 +116,16 @@ public class MyTunesController {
     @FXML
     private Text kunstnerNavnText;
 
-    ContextMenu menu = new ContextMenu();
-    boolean højreKlikCheck = true;
+    private ContextMenu menu = new ContextMenu();
     private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
     private final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
-    MenuItem miSpilSang = new MenuItem("Afspil");
-    Menu miTilføjTilPlayliste = new Menu("Tilføj til playliste");
-    MenuItem miRedigerSang = new MenuItem("Rediger sang");
-    MenuItem miSletSang = new MenuItem("Slet sang");
-    Playliste playliste = new Playliste("", 0, 0);
+    private MenuItem miSpilSang = new MenuItem("Afspil");
+    private Menu miTilføjTilPlayliste = new Menu("Tilføj til playliste");
+    private MenuItem miRedigerSang = new MenuItem("Rediger sang");
+    private MenuItem miSletSang = new MenuItem("Slet sang");
+    private Playliste playliste = new Playliste("", 0, 0);
     private Sang afspilletSang;
-    private static MediaPlayer mediaPlayer;
+    private MediaPlayer mediaPlayer;
 
     public void initialize() {
 

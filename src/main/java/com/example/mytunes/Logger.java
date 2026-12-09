@@ -2,6 +2,10 @@ package com.example.mytunes;
 
 import java.io.*;
 
+/*
+Denne klasse holder på metoderne som bliver kaldt når programmer stopper og starter, den gemmer alle variabler for klasserne,
+og ved sang da der bruges observable list, bliver sangene gemt ned i en Arrayliste. Ved indlæsning sættes sangene ind i en observable liste igen.
+ */
 public class Logger {
 
     private MyTunesController myTunesController;
