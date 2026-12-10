@@ -163,7 +163,6 @@ public class MyTunesController {
         miNed.setOnAction(e -> flytNed());
         miStart.setOnAction(e -> startPauseKnap(e));
         playlistSangeTableview.setContextMenu(new ContextMenu(miStart, miOp, miNed));
-        playlistSangeTableview.setContextMenu(new ContextMenu(miOp, miNed));
 
         tidSlider.valueProperty().addListener(new InvalidationListener() {
             public void invalidated(Observable ov) {
