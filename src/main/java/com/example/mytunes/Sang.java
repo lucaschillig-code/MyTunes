@@ -1,7 +1,5 @@
 package com.example.mytunes;
 
-import javafx.scene.image.ImageView;
-
 import java.io.Serializable;
 
 //Denne klasse beskriver en sang med titel, kunstner, tid og mp3-fil. Den er Serializable, så sangene kan gemmes til fil.

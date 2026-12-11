@@ -19,7 +19,7 @@
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Text fx:id="playlisterTitel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font: bold;" text="Playlister" translateX="60.0" wrappingWidth="92.95550537109375">
+            <Text fx:id="playlisterTitel" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font: bold;" text="Playlister" translateX="60.0" wrappingWidth="92.95550537109375">
                <font>
                   <Font name="System Bold" size="23.0" />
                </font>
@@ -27,7 +27,7 @@
                   <Insets left="10.0" top="5.0" />
                </HBox.margin>
             </Text>
-            <Text fx:id="valgtePlaylistTitel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Playlistenavn" textAlignment="CENTER" translateX="190.0" wrappingWidth="130.0">
+            <Text fx:id="valgtePlaylistTitel" strokeType="OUTSIDE" strokeWidth="0.0" text="Playlistenavn" textAlignment="CENTER" translateX="190.0" wrappingWidth="130.0">
                <font>
                   <Font name="System Bold" size="23.0" />
                </font>
@@ -35,7 +35,7 @@
                   <Insets top="5.0" />
                </HBox.margin>
             </Text>
-            <Text fx:id="sangeTitel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Sange" textAlignment="CENTER" translateX="300.0">
+            <Text fx:id="sangeTitel" strokeType="OUTSIDE" strokeWidth="0.0" text="Sange" textAlignment="CENTER" translateX="300.0">
                <font>
                   <Font name="System Bold" size="23.0" />
                </font>
@@ -45,7 +45,7 @@
             </Text>
             <HBox prefHeight="42.0" prefWidth="122.0" translateX="330.0">
                <children>
-                  <Text fx:id="søgSangTitel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Søg:">
+                  <Text fx:id="søgSangTitel" strokeType="OUTSIDE" strokeWidth="0.0" text="Søg:">
                      <HBox.margin>
                         <Insets top="10.0" />
                      </HBox.margin>
@@ -116,15 +116,15 @@
          <children>
             <ButtonBar prefHeight="82.0" prefWidth="235.0">
                <buttons>
-                  <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" text="Ny" textFill="WHITE">
+                  <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" text="Ny">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="redigerPlaylisteID" mnemonicParsing="false" onAction="#redigerPlayliste" text="Rediger" textFill="WHITE">
+                  <Button fx:id="redigerPlaylisteID" mnemonicParsing="false" onAction="#redigerPlayliste" text="Rediger">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="sletPlaylisteID" mnemonicParsing="false" onAction="#sletPlayliste" text="Slet" textFill="WHITE">
+                  <Button fx:id="sletPlaylisteID" mnemonicParsing="false" onAction="#sletPlayliste" text="Slet">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -132,7 +132,7 @@
             </ButtonBar>
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
                <buttons>
-                  <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" text="Slet" textAlignment="CENTER" textFill="WHITE" translateX="-60.0">
+                  <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" text="Slet" textAlignment="CENTER" translateX="-60.0">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -140,15 +140,15 @@
             </ButtonBar>
             <ButtonBar prefHeight="82.0" prefWidth="290.0">
                <buttons>
-                  <Button fx:id="nySangID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nySang" prefHeight="26.0" prefWidth="70.0" text="Ny" textFill="WHITE">
+                  <Button fx:id="nySangID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nySang" prefHeight="26.0" prefWidth="70.0" text="Ny">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="redigerSangID" mnemonicParsing="false" onAction="#redigerSang" text="Rediger" textFill="WHITE">
+                  <Button fx:id="redigerSangID" mnemonicParsing="false" onAction="#redigerSang" text="Rediger">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="sletSangID" mnemonicParsing="false" onAction="#sletSang" text="Slet" textFill="WHITE">
+                  <Button fx:id="sletSangID" mnemonicParsing="false" onAction="#sletSang" text="Slet">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -175,7 +175,7 @@
                         </ImageView>
                         <VBox maxWidth="-Infinity" prefHeight="200.0" prefWidth="100.0">
                            <children>
-                              <Text fx:id="sangNavnText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0">
+                              <Text fx:id="sangNavnText" strokeType="OUTSIDE" strokeWidth="0.0">
                                  <VBox.margin>
                                     <Insets top="20.0" />
                                  </VBox.margin>
@@ -183,7 +183,7 @@
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                               </Text>
-                              <Text fx:id="kunstnerNavnText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0">
+                              <Text fx:id="kunstnerNavnText" strokeType="OUTSIDE" strokeWidth="0.0">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font></Text>
@@ -218,7 +218,7 @@
                         <HBox prefHeight="100.0" prefWidth="200.0">
                            <children>
                               <Slider fx:id="tidSlider" maxHeight="1.7976931348623157E308" maxWidth="270.0" minWidth="270.0" prefHeight="16.0" prefWidth="270.0" />
-                              <Text fx:id="tidText" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" translateY="-7.0">
+                              <Text fx:id="tidText" strokeType="OUTSIDE" strokeWidth="0.0" translateY="-7.0">
                                  <HBox.margin>
                                     <Insets top="16.0" />
                                  </HBox.margin>
@@ -234,7 +234,7 @@
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0" translateX="380.0">
                <children>
-                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Vol:" translateY="25.0">
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Vol:" translateY="25.0">
                      <HBox.margin>
                         <Insets top="22.0" />
                      </HBox.margin>
