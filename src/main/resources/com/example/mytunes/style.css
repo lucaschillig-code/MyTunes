@@ -1,31 +1,166 @@
-
-
-.table-view .column-header .label {
-    -fx-text-fill: white;
+.root {
+    -fx-background-color: #101830;
+    -fx-font-family: "Arial";
 }
 
-.table-view .placeholder .label {
-    -fx-text-fill: white;
+Text {
+    -fx-fill: white;
 }
 
-.table-view .table-cell {
-    -fx-text-fill: white;
+#playlisterTitel, #valgtePlaylistTitel, #sangeTitel {
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
 }
 
-
-.table-view .table-cell {
-    -fx-border-color: transparent;
-}
 .table-view {
-    -fx-fixed-cell-size: 40px;
+    -fx-background-color: #090D1C;
+    -fx-background-radius: 8;
+    -fx-fixed-cell-size: 45px;
+}
+
+.table-view .column-header,
+.table-view .column-header-background,
+.table-view .filler {
+    -fx-background-color: black;
+}
+
+.table-view .column-header .label,
+.table-view .placeholder .label,
+.table-view .table-cell {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #0C1428;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #1B263F;
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #26395C;
+}
+
+.table-cell {
+    -fx-border-color: transparent;
+    -fx-font-size: 11;
+}
+
+.button {
+    -fx-background-color: #1B263F;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: black;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 4px 8px;
+}
+
+.button:hover {
+    -fx-background-color: #34466B;
+}
+
+.skip-knap, .skip-knap:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-min-width: 45px;
+    -fx-max-width: 45px;
+    -fx-min-height: 45px;
+    -fx-max-height: 45px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.skip-knap SVGPath {
+    -fx-fill: white;
+}
+
+.skip-knap:hover SVGPath {
+    -fx-fill: #A0AAC0;
+    -fx-cursor: hand;
+}
+
+#startKnapID {
+    -fx-background-color: white;
+    -fx-text-fill: #101830;
+    -fx-background-radius: 50;
+    -fx-border-color: transparent;
+    -fx-min-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-height: 40px;
+    -fx-font-size: 28px;
+    -fx-padding: 0;
+
+}
+
+#startKnapID:hover {
+    -fx-background-color: #CCCCCC;
+    -fx-cursor: hand;
+}
+
+.slider .track, .scroll-bar .track {
+    -fx-background-color: #656773;
+}
+
+.slider .thumb, .scroll-bar .thumb {
+    -fx-background-color: white;
+    -fx-cursor: hand;
+
+
+}
+
+.slider .track {
+    -fx-pref-height: 7px;
+}
+
+.slider .thumb {
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 8px;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button,
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+.text-field {
+    -fx-background-color: #454545;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #AAAAAA;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #CCCCCC;
 }
 
 .context-menu {
-    -fx-background-color: #0e1530;
+    -fx-background-color: #0E1530;
     -fx-background-radius: 6;
-    -fx-border-color: #2563eb;
+    -fx-border-color: #2563EB;
     -fx-border-radius: 6;
     -fx-padding: 4;
+    -fx-cursor: hand;
 }
 
 .context-menu .menu-item .label {
@@ -33,33 +168,9 @@
 }
 
 .context-menu .menu-item:focused {
-    -fx-background-color: #2563eb;
+    -fx-background-color: #2563EB;
 }
 
-.context-menu .menu-item:focused .label {
-    -fx-text-fill: white;
-}
-
-.table-view .table-cell {
-    -fx-font-family: "Arial";
-    -fx-font-weight: bold;
-}
-
-.table-view {
-    -fx-background-color: #060a1a;
-    -fx-control-inner-background: #060a1a;
-    -fx-control-inner-background-alt: #060a1a;
-}
-
-.table-view .scroll-bar:vertical {
-    -fx-opacity: 0;
-    -fx-pref-width: 0;
-}
-.table-row-cell:selected {
-    -fx-background-color: #2E2E2E !important;
-}
-
-.table-row-cell:selected .table-cell {
-    -fx-background-color: #2E2E2E !important;
-    -fx-text-fill: white !important;
+.musikafspiller {
+    -fx-background-color: #090D1C;
 }
