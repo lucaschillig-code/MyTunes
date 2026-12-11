@@ -165,15 +165,16 @@ public class MyTunesController {
         miNed.setOnAction(e -> flytNed());
         miStart.setOnAction(e -> startPauseKnap(e));
         playlistSangeTableview.setContextMenu(new ContextMenu(miStart, miOp, miNed));
-
-        tidSlider.valueProperty().addListener(new InvalidationListener() {
-            public void invalidated(Observable ov) {
-                if (tidSlider.isValueChanging()) {
-                    // Ganger varighed med procenter beregnet af slider positionen
-                    mediaPlayer.seek(mediaPlayer.getTotalDuration().multiply(tidSlider.getValue() / 100.0));
+        if (mediaPlayer != null){
+            tidSlider.valueProperty().addListener(new InvalidationListener() {
+                public void invalidated(Observable ov) {
+                    if (tidSlider.isValueChanging()) {
+                        // Ganger varighed med procenter beregnet af slider positionen
+                        mediaPlayer.seek(mediaPlayer.getTotalDuration().multiply(tidSlider.getValue() / 100.0));
+                    }
                 }
-            }
-        });
+            });
+        }
 
         sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
             if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
@@ -297,7 +298,7 @@ public class MyTunesController {
         Sang valgt = sangeTableview.getSelectionModel().getSelectedItem();
         if (valgt != null && bekræft("Vil du slette sangen?")) {
             sangObsListe.remove(valgt);
-            if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+            if (valgt.equals(afspilletSang) && mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
                 mediaPlayer.pause();
         }
     }
@@ -398,7 +399,7 @@ public class MyTunesController {
                     miTilføjTilPlayliste.getItems().add(item);
                 }
                 miRedigerSang.setOnAction(event -> redigerLinjeSang(s));
-                miSletSang.setOnAction(event -> sangObsListe.remove(s));
+                miSletSang.setOnAction(event -> sletSang(event));
 
                 menu.getItems().clear();
                 menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste,miRedigerSang,miSletSang);
