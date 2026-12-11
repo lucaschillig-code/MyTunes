@@ -7,13 +7,8 @@ import javafx.stage.FileChooser;
 import org.jaudiotagger.audio.AudioFile;
 import org.jaudiotagger.audio.AudioFileIO;
 import org.jaudiotagger.audio.AudioHeader;
-import org.jaudiotagger.audio.exceptions.CannotReadException;
-import org.jaudiotagger.audio.exceptions.InvalidAudioFrameException;
-import org.jaudiotagger.audio.exceptions.ReadOnlyFileException;
-import org.jaudiotagger.tag.TagException;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Optional;
 
 //Denne klasser håndtere alle metoder som skal udføres med Sang klassen
@@ -67,11 +62,9 @@ public class SangManage extends DialogVindue {
                     tidsfelt.setText(myTunesController.formaterTid(sangTid));
                     mp3felt.setText(valgt.getName());
 
-                } catch (CannotReadException | IOException | TagException | ReadOnlyFileException |
-                         InvalidAudioFrameException a)
-                {
-
-                }
+                }  catch (Exception a) {
+                new Alert(Alert.AlertType.ERROR, "Filen kunne ikke læses").show();
+            }
                 mp3felt.setText(valgt.getName());
             }
         });
@@ -135,8 +128,6 @@ public class SangManage extends DialogVindue {
         tidsfelt.setText(myTunesController.formaterTid(sangTid));
         mp3felt.setText(s.getMp3fil());
         mp3felt.setEditable(false);
-        mp3felt.setText(s.getMp3fil());
-        mp3felt.setEditable(false);
         Button mp3knap = new Button("Vælg fil");
         mp3knap.setOnAction(e -> {
             FileChooser fc = new FileChooser();
@@ -149,7 +140,7 @@ public class SangManage extends DialogVindue {
             }
         });
 
-        VBox box = new VBox(10, titelfelt, kunstnerfelt, tidsfelt, new HBox(5, mp3felt, mp3knap),new HBox(5, mp3felt, mp3knap));
+        VBox box = new VBox(10, titelfelt, kunstnerfelt, tidsfelt, new HBox(5, mp3felt, mp3knap));
         dialogvindue.getDialogPane().setContent(box);
 
         Optional<ButtonType> knap = dialogvindue.showAndWait();
