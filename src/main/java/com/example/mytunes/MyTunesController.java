@@ -344,9 +344,9 @@ public class MyTunesController {
                 }
                 miRedigerSang.setOnAction(event -> redigerLinjeSang(s));
                 miSletSang.setOnAction(event -> sangObsListe.remove(s));
-
                 menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste,miRedigerSang,miSletSang);
                 menu.show(sangeTableview, mouseEvent.getScreenX(), mouseEvent.getScreenY());
+                menu.getItems().clear();
             }
         }
         if(mouseEvent.getButton() == MouseButton.PRIMARY)
