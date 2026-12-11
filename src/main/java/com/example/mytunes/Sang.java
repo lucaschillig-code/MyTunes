@@ -13,9 +13,6 @@ public class Sang implements Serializable {
     private int sangTid;
     private String mp3fil;
 
-    //transient betyder, at billedet ikke bliver gemt, når sangen gemmes til fil
-    private transient ImageView billede;
-
     //Opretter en ny sang med de fire oplysninger
     public Sang(String sangTitel, String sangKunstner, int sangTid, String mp3fil) {
         this.sangTitel = sangTitel;
