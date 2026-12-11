@@ -27,6 +27,7 @@ public class SangManage extends DialogVindue {
     private TextField tidsfelt = new TextField();
     private TextField mp3felt = new TextField();
     private TextField kunstnerfelt = new TextField();
+    private int sangTid;
 
     public SangManage(MyTunesController myTunesController) {
         this.myTunesController = myTunesController;
@@ -62,7 +63,8 @@ public class SangManage extends DialogVindue {
 
                     int varighed = header.getTrackLength();
 
-                    tidsfelt.setText(String.valueOf(varighed));
+                    sangTid = varighed;
+                    tidsfelt.setText(myTunesController.formaterTid(sangTid));
                     mp3felt.setText(valgt.getName());
 
                 } catch (CannotReadException | IOException | TagException | ReadOnlyFileException |
@@ -80,7 +82,7 @@ public class SangManage extends DialogVindue {
         if (knap.isPresent() && knap.get() == ButtonType.OK) {
             try {
 
-                int tid = Integer.parseInt(tidsfelt.getText());
+                int tid = sangTid;
                 Sang ny = new Sang(titelfelt.getText(), kunstnerfelt.getText(), tid, mp3felt.getText());
                 myTunesController.tilføjSangTilListe(ny);
 
@@ -129,7 +131,8 @@ public class SangManage extends DialogVindue {
 
         titelfelt.setText(s.getSangTitel());
         kunstnerfelt.setText(s.getSangKunstner());
-        tidsfelt.setText(String.valueOf(s.getSangTid()));
+        sangTid = s.getSangTid();
+        tidsfelt.setText(myTunesController.formaterTid(sangTid));
         mp3felt.setText(s.getMp3fil());
         mp3felt.setEditable(false);
         mp3felt.setText(s.getMp3fil());
@@ -155,7 +158,7 @@ public class SangManage extends DialogVindue {
             try {
                 s.setSangTitel(titelfelt.getText());
                 s.setSangKunstner(kunstnerfelt.getText());
-                s.setSangTid(Integer.parseInt(tidsfelt.getText()));
+                s.setSangTid(sangTid);
                 s.setMp3fil(mp3felt.getText());
                 myTunesController.sangeTableview.refresh();
                 myTunesController.sangeTableview.sort();
