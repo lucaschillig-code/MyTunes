@@ -17,6 +17,7 @@ import javafx.scene.media.MediaPlayer;
 import javafx.scene.text.Text;
 import java.io.*;
 import java.util.Collections;
+import java.util.Optional;
 
 public class MyTunesController {
 
@@ -174,8 +175,6 @@ public class MyTunesController {
             }
         });
 
-
-
         sangeTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, ny) -> {
             if (ny != null) playlistSangeTableview.getSelectionModel().clearSelection();
         });
@@ -213,6 +212,19 @@ public class MyTunesController {
             afspilletSang = null;
             startPauseKnap(event);
         }
+    }
+
+    //en variabel som skal være true hvis noget skal slettes.
+    private boolean bekræft(String besked) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, besked, ButtonType.YES, ButtonType.NO);
+        alert.setHeaderText(null);
+
+        Optional<ButtonType> svar = alert.showAndWait();
+
+        if (svar.isPresent() && svar.get() == ButtonType.YES) {
+            return true;
+        }
+        return false;
     }
 
     @FXML
@@ -271,7 +283,7 @@ public class MyTunesController {
     @FXML
     void sletPlayliste(ActionEvent event) {
         Playliste valgt = playlisteTableview.getSelectionModel().getSelectedItem();
-        if (valgt != null) {
+        if (valgt != null && bekræft("Vil du slette playlisten?")) {
             playlisteObsListe.remove(valgt);
             playlisteTableview.getSelectionModel().clearSelection();
             playlistSangeTableview.setItems(FXCollections.observableArrayList());
@@ -283,7 +295,7 @@ public class MyTunesController {
     @FXML
     void sletSang(ActionEvent event) {
         Sang valgt = sangeTableview.getSelectionModel().getSelectedItem();
-        if (valgt != null) {
+        if (valgt != null && bekræft("Vil du slette sangen?")) {
             sangObsListe.remove(valgt);
             if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
                 mediaPlayer.pause();
@@ -294,7 +306,7 @@ public class MyTunesController {
     void sletSangPlaylist(ActionEvent event) {
         PlaylisteSange valgt = playlistSangeTableview.getSelectionModel().getSelectedItem();
         Playliste p = playlisteTableview.getSelectionModel().getSelectedItem();
-        if (valgt != null && p != null) {
+        if (valgt != null && p != null && bekræft("Vil du fjerne sangen fra playlisten?")) {
             p.getSange().remove(valgt);
             p.setTid(valgt.getSang().getSangTid());
             p.antalSangeMinus();
