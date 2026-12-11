@@ -15,9 +15,9 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="468.0" prefWidth="744.0" style="-fx-background-color: #030B3D;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.mytunes.MyTunesController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="468.0" prefWidth="744.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.mytunes.MyTunesController">
    <children>
-      <HBox prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: dark;">
+      <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <Text fx:id="playlisterTitel" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font: bold;" text="Playlister" translateX="60.0" wrappingWidth="92.95550537109375">
                <font>
@@ -64,11 +64,11 @@
       </HBox>
       <HBox prefHeight="371.0" prefWidth="683.0">
          <children>
-            <TableView fx:id="playlisteTableview" maxHeight="-Infinity" prefHeight="353.0" prefWidth="247.0" style="-fx-border-color: #202944; -fx-background-color: #0e1530;">
+            <TableView fx:id="playlisteTableview" maxHeight="-Infinity" prefHeight="353.0" prefWidth="247.0">
                <columns>
-                  <TableColumn fx:id="playlisteNavnKolonne" prefWidth="102.9371280670166" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Navn" />
-                  <TableColumn fx:id="playlisteAntalSangeKolonne" prefWidth="66.62313079833984" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Sange" />
-                  <TableColumn fx:id="playlisteTidKolonne" minWidth="0.0" prefWidth="63.99998474121094" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Tid" />
+                  <TableColumn fx:id="playlisteNavnKolonne" prefWidth="102.9371280670166" text="Navn" />
+                  <TableColumn fx:id="playlisteAntalSangeKolonne" prefWidth="66.62313079833984" text="Sange" />
+                  <TableColumn fx:id="playlisteTidKolonne" minWidth="0.0" prefWidth="65.00001525878906" text="Tid" />
                </columns>
                <HBox.margin>
                   <Insets bottom="5.0" left="10.0" right="10.0" />
@@ -80,9 +80,9 @@
                   <Insets />
                </opaqueInsets>
             </TableView>
-            <TableView fx:id="playlistSangeTableview" prefHeight="353.0" prefWidth="239.0" style="-fx-border-color: #202944; -fx-background-color: #0e1530;">
+            <TableView fx:id="playlistSangeTableview" prefHeight="353.0" prefWidth="239.0">
                <columns>
-                  <TableColumn fx:id="playlisteSangeKolonne" prefWidth="-1.0" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Sange i playlist" />
+                  <TableColumn fx:id="playlisteSangeKolonne" prefWidth="-1.0" text="Sange i playlist" />
                </columns>
                <HBox.margin>
                   <Insets bottom="5.0" left="5.0" right="5.0" />
@@ -94,11 +94,11 @@
                   <Insets />
                </opaqueInsets>
             </TableView>
-            <TableView fx:id="sangeTableview" maxHeight="-Infinity" onMouseClicked="#sangHøjreKlik" prefHeight="353.0" prefWidth="273.0" style="-fx-border-color: #202944; -fx-background-color: #0e1530;">
+            <TableView fx:id="sangeTableview" maxHeight="-Infinity" onMouseClicked="#sangHøjreKlik" prefHeight="353.0" prefWidth="273.0">
                <columns>
-                  <TableColumn fx:id="sangKolonne" prefWidth="-1.0" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Sang" />
-                  <TableColumn fx:id="kunstnerKolonne" prefWidth="-1.0" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Kunstner" />
-                  <TableColumn fx:id="sangTidKolonne" prefWidth="73.779541015625" resizable="false" style="-fx-background-color: #060a1a; -fx-text-fill: white; -fx-border-color: black;" text="Tid" />
+                  <TableColumn fx:id="sangKolonne" prefWidth="-1.0" text="Sang" />
+                  <TableColumn fx:id="kunstnerKolonne" prefWidth="-1.0" text="Kunstner" />
+                  <TableColumn fx:id="sangTidKolonne" prefWidth="75.5" resizable="false" text="Tid" />
                </columns>
                <HBox.margin>
                   <Insets bottom="5.0" left="10.0" right="10.0" />
@@ -116,15 +116,15 @@
          <children>
             <ButtonBar prefHeight="82.0" prefWidth="235.0">
                <buttons>
-                  <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Ny" textFill="WHITE">
+                  <Button fx:id="nyPlaylisteID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nyPlayliste" prefHeight="0.0" prefWidth="70.0" text="Ny" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="redigerPlaylisteID" mnemonicParsing="false" onAction="#redigerPlayliste" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Rediger" textFill="WHITE">
+                  <Button fx:id="redigerPlaylisteID" mnemonicParsing="false" onAction="#redigerPlayliste" text="Rediger" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="sletPlaylisteID" mnemonicParsing="false" onAction="#sletPlayliste" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Slet" textFill="WHITE">
+                  <Button fx:id="sletPlaylisteID" mnemonicParsing="false" onAction="#sletPlayliste" text="Slet" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -132,7 +132,7 @@
             </ButtonBar>
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
                <buttons>
-                  <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Slet" textAlignment="CENTER" textFill="WHITE" translateX="-60.0">
+                  <Button fx:id="sletSangPlaylistID" alignment="CENTER" mnemonicParsing="false" onAction="#sletSangPlaylist" text="Slet" textAlignment="CENTER" textFill="WHITE" translateX="-60.0">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -140,15 +140,15 @@
             </ButtonBar>
             <ButtonBar prefHeight="82.0" prefWidth="290.0">
                <buttons>
-                  <Button fx:id="nySangID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nySang" prefHeight="26.0" prefWidth="70.0" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Ny" textFill="WHITE">
+                  <Button fx:id="nySangID" maxHeight="-Infinity" maxWidth="-Infinity" minWidth="59.0" mnemonicParsing="false" onAction="#nySang" prefHeight="26.0" prefWidth="70.0" text="Ny" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="redigerSangID" mnemonicParsing="false" onAction="#redigerSang" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Rediger" textFill="WHITE">
+                  <Button fx:id="redigerSangID" mnemonicParsing="false" onAction="#redigerSang" text="Rediger" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
-                  <Button fx:id="sletSangID" mnemonicParsing="false" onAction="#sletSang" style="-fx-border-color: black; -fx-background-color: #0e1530; -fx-border-radius: 10; -fx-border-width: 3;" text="Slet" textFill="WHITE">
+                  <Button fx:id="sletSangID" mnemonicParsing="false" onAction="#sletSang" text="Slet" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="11.0" />
                      </font></Button>
@@ -159,9 +159,9 @@
             <Insets bottom="5.0" top="5.0" />
          </padding>
       </HBox>
-      <HBox minHeight="106.0" prefHeight="106.0" prefWidth="744.0" style="-fx-background-color: #010630;">
+      <HBox minHeight="106.0" prefHeight="106.0" prefWidth="744.0">
          <children>
-            <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="100.0" minWidth="-Infinity" prefHeight="70.0" prefWidth="180.0" style="-fx-background-color: #010630;">
+            <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="100.0" minWidth="-Infinity" prefHeight="70.0" prefWidth="180.0">
                <children>
                   <HBox maxHeight="1.7976931348623157E308" maxWidth="225.0" minHeight="90.0" minWidth="225.0" prefWidth="400.0">
                      <children>

@@ -322,11 +322,17 @@ public class MyTunesController {
             if (s != afspilletSang) {
                 if (mediaPlayer != null) mediaPlayer.stop();
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
+                mediaPlayer.setVolume(volumeSlider.getValue() / 100);
                 tilføjTidListener();
-                mediaPlayer.setVolume(50);
                 mediaPlayer.setOnEndOfMedia(() -> {
                     startKnapID.setText("▶");
-                    næsteKnap(null);
+                    if (afspilletPs != null) {
+                        næsteKnap(null);
+                    } else if (sangeTableview.getSelectionModel().getSelectedIndex() < sangeTableview.getItems().size() - 1) {
+                        sangeTableview.getSelectionModel().selectNext();
+                        afspilletSang = null;
+                        startPauseKnap(null);
+                    }
                 });
                 afspilletSang = s;
                 afspilletPs = ps;
@@ -340,6 +346,7 @@ public class MyTunesController {
             } else {
                 mediaPlayer.play();
                 startKnapID.setText("⏸");
+
             }
         } catch (Exception e) {
             System.out.println("Fejl: " + e.getMessage());
@@ -356,6 +363,7 @@ public class MyTunesController {
                 miSpilSang.setOnAction(event -> {
                     Media lyd = new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil())));
                     mediaPlayer = new MediaPlayer(lyd);
+                    mediaPlayer.setVolume(volumeSlider.getValue() / 100);
                     tilføjTidListener();
                     mediaPlayer.seek(mediaPlayer.getStartTime());
                     mediaPlayer.play();
@@ -380,6 +388,7 @@ public class MyTunesController {
                 miRedigerSang.setOnAction(event -> redigerLinjeSang(s));
                 miSletSang.setOnAction(event -> sangObsListe.remove(s));
 
+                menu.getItems().clear();
                 menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste,miRedigerSang,miSletSang);
                 menu.show(sangeTableview, mouseEvent.getScreenX(), mouseEvent.getScreenY());
             }
