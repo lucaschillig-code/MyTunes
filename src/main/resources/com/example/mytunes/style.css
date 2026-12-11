@@ -55,3 +55,11 @@
     -fx-opacity: 0;
     -fx-pref-width: 0;
 }
+.table-row-cell:selected {
+    -fx-background-color: #2E2E2E !important;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-background-color: #2E2E2E !important;
+    -fx-text-fill: white !important;
+}

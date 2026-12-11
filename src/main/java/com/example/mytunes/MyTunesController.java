@@ -323,7 +323,6 @@ public class MyTunesController {
                 if (mediaPlayer != null) mediaPlayer.stop();
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
                 tilføjTidListener();
-                mediaPlayer.setVolume(50);
                 mediaPlayer.setOnEndOfMedia(() -> {
                     startKnapID.setText("▶");
                     næsteKnap(null);
@@ -381,7 +380,6 @@ public class MyTunesController {
                 miSletSang.setOnAction(event -> sangObsListe.remove(s));
                 menu.getItems().addAll(miSpilSang, miTilføjTilPlayliste,miRedigerSang,miSletSang);
                 menu.show(sangeTableview, mouseEvent.getScreenX(), mouseEvent.getScreenY());
-                menu.getItems().clear();
             }
         }
         if(mouseEvent.getButton() == MouseButton.PRIMARY)

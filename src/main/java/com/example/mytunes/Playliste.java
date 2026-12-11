@@ -111,7 +111,7 @@ public class Playliste implements Serializable {
     }
 
     public int tidMinus() {
-        samlagtTid -= samlagtTid;
+        samlagtTid -= tid;
         return samlagtTid;
     }
 

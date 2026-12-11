@@ -196,7 +196,7 @@
                         <HBox maxHeight="100.0" minHeight="78.0" prefHeight="78.0" prefWidth="297.0">
                            <children>
 
-                              <Button fx:id="forrigeKnapID" mnemonicParsing="false" onAction="#forrigeKnap" prefHeight="45.0" prefWidth="45.0" style="-fx-background-color: transparent;                -fx-cursor: hand;">
+                              <Button text="⏮" fx:id="forrigeKnapID" mnemonicParsing="false" onAction="#forrigeKnap" prefHeight="45.0" prefWidth="45.0" style="-fx-background-color: transparent;                -fx-cursor: hand;">
                                  <graphic>
                                     <SVGPath content="M0 0 H20 V100 H0 Z M20 50 L100 0 L100 100 Z" scaleX="0.2" scaleY="0.2" style="-fx-fill: white;" />
                                  </graphic>
@@ -207,7 +207,7 @@
                                     <Font size="17.0" />
                                  </font></Button>
 
-                              <Button fx:id="næsteKnapID" mnemonicParsing="false" onAction="#næsteKnap" prefHeight="45.0" prefWidth="45.0" style="-fx-background-color: transparent;                -fx-cursor: hand;">
+                              <Button text="⏭" fx:id="næsteKnapID" mnemonicParsing="false" onAction="#næsteKnap" prefHeight="45.0" prefWidth="45.0" style="-fx-background-color: transparent;                -fx-cursor: hand;">
                                  <graphic>
                                     <SVGPath content="M80 0 H100 V100 H80 Z M80 50 L0 0 L0 100 Z" scaleX="0.2" scaleY="0.2" style="-fx-fill: white;" />
                                  </graphic>
