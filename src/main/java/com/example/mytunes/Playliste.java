@@ -99,9 +99,19 @@ public class Playliste implements Serializable {
         return antalSange;
     }
 
+    public int antalSangeMinus() {
+        antalSange--;
+        return antalSange;
+    }
+
     //Lægger sidste sangs tid til den samlede tid og returnerer den nye samlede tid
     public int TidPlus() {
         samlagtTid += tid;
+        return samlagtTid;
+    }
+
+    public int tidMinus() {
+        samlagtTid -= samlagtTid;
         return samlagtTid;
     }
 

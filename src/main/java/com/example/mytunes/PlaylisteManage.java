@@ -18,7 +18,6 @@ public PlaylisteManage(MyTunesController myTunesController, Playliste playliste)
     this.myTunesController = myTunesController;
     this.playliste = playliste;
 }
-
     //Tilføjer en playliste til playlistes observable liste
     public void tilføjPlayliste() {
         Dialog<ButtonType> dialogvindue = new Dialog<>();
@@ -45,7 +44,6 @@ public PlaylisteManage(MyTunesController myTunesController, Playliste playliste)
     //bliver ikke brugt, men var en idé
     @Override
     void gem() {
-
     }
 
     //Redigere en playlists navn ved at ændre titelfelt og kalde setPlaylistnavn fra Playliste
