@@ -3,8 +3,6 @@ package com.example.mytunes;
 import javafx.beans.InvalidationListener;
 import javafx.beans.Observable;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -41,7 +39,6 @@ public class MyTunesController {
     private TableView<PlaylisteSange> playlistSangeTableview;
 
     @FXML
-    //ret integer til hvad vi gør for " 00:00 "
     private TableColumn<Playliste, Integer> playlisteAntalSangeKolonne;
 
     @FXML
@@ -116,6 +113,7 @@ public class MyTunesController {
     @FXML
     private Text kunstnerNavnText;
 
+    private PlaylisteSange afspilletPs;
     private ContextMenu menu = new ContextMenu();
     private final ObservableList<Sang> sangObsListe = FXCollections.observableArrayList();
     private final ObservableList<Playliste> playlisteObsListe = FXCollections.observableArrayList();
@@ -129,6 +127,7 @@ public class MyTunesController {
 
     public void initialize() {
 
+        playlistSangeTableview.setVisible(false);
         volumeSlider.setValue(50);
         volumeSlider.valueProperty().addListener((obs, gammel, ny) -> {
             if (mediaPlayer != null) mediaPlayer.setVolume(ny.doubleValue() / 100);
@@ -152,7 +151,9 @@ public class MyTunesController {
 
         playlisteTableview.getSelectionModel().selectedItemProperty().addListener((obs, gammel, valgt) -> {
             if (valgt != null) {
+                playlistSangeTableview.setVisible(true);
                 playlistSangeTableview.setItems(valgt.getSange());
+                valgtePlaylistTitel.setText(valgt.getPlaylisteNavn());
             }
         });
 
@@ -206,9 +207,10 @@ public class MyTunesController {
     @FXML
     // Næste knap tager det objekt man har valgt også vælger den næste i rækken (og det gør den igennem tableviewet)
     void næsteKnap(ActionEvent event) {
-        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        int i = nuværendeIndex();
         if (i >= 0 && i < playlistSangeTableview.getItems().size() - 1) {
             playlistSangeTableview.getSelectionModel().select(i + 1);
+            afspilletSang = null;
             startPauseKnap(event);
         }
     }
@@ -216,15 +218,28 @@ public class MyTunesController {
     @FXML
     // Forrige knap tager det objekt man har valgt også vælger den forrige i rækken (og det gør den igennem tableviewet)
     void forrigeKnap(ActionEvent event) {
-        int i = playlistSangeTableview.getSelectionModel().getSelectedIndex();
+        int i = nuværendeIndex();
         if (i > 0) {
             playlistSangeTableview.getSelectionModel().select(i - 1);
+            afspilletSang = null;
             startPauseKnap(event);
         }
     }
+
     //den kalder logger klassen og køre læs metoden
     public void læsData() throws IOException, ClassNotFoundException {
         new Logger(this).læs();
+    }
+
+    /*
+    returnerer nummeret på den række i playlisten, der spiller lige nu. Spiller der ikke noget derfra
+    returnerer den nummeret på den række, du har markeret.
+    */
+    private int nuværendeIndex() {
+        if (afspilletPs != null) {
+            return playlistSangeTableview.getItems().indexOf(afspilletPs);
+        }
+        return playlistSangeTableview.getSelectionModel().getSelectedIndex();
     }
 
     @FXML
@@ -240,8 +255,10 @@ public class MyTunesController {
     @FXML
     void redigerPlayliste(ActionEvent event) {
         Playliste p = playlisteTableview.getSelectionModel().getSelectedItem();
-        if (p != null)
+        if (p != null) {
             redigerLinjePlayliste(p);
+            valgtePlaylistTitel.setText(p.getPlaylisteNavn());
+        }
     }
 
     @FXML
@@ -256,6 +273,10 @@ public class MyTunesController {
         Playliste valgt = playlisteTableview.getSelectionModel().getSelectedItem();
         if (valgt != null) {
             playlisteObsListe.remove(valgt);
+            playlisteTableview.getSelectionModel().clearSelection();
+            playlistSangeTableview.setItems(FXCollections.observableArrayList());
+            valgtePlaylistTitel.setText("");
+            playlistSangeTableview.setVisible(false);
         }
     }
 
@@ -272,8 +293,15 @@ public class MyTunesController {
     @FXML
     void sletSangPlaylist(ActionEvent event) {
         PlaylisteSange valgt = playlistSangeTableview.getSelectionModel().getSelectedItem();
-        if (valgt != null) {
-            playlisteTableview.getSelectionModel().getSelectedItem().getSange().remove(valgt);
+        Playliste p = playlisteTableview.getSelectionModel().getSelectedItem();
+        if (valgt != null && p != null) {
+            p.getSange().remove(valgt);
+            p.setTid(valgt.getSang().getSangTid());
+            p.antalSangeMinus();
+            p.tidMinus();
+            if (mediaPlayer != null && mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING)
+                mediaPlayer.pause();
+            playlisteTableview.refresh();
         }
     }
 
@@ -296,13 +324,19 @@ public class MyTunesController {
                 mediaPlayer = new MediaPlayer(new Media(String.valueOf(getClass().getResource("MP3/" + s.getMp3fil()))));
                 tilføjTidListener();
                 mediaPlayer.setVolume(50);
-                mediaPlayer.setOnEndOfMedia(() -> startKnapID.setText("▶"));
+                mediaPlayer.setOnEndOfMedia(() -> {
+                    startKnapID.setText("▶");
+                    næsteKnap(null);
+                });
                 afspilletSang = s;
+                afspilletPs = ps;
                 visSangInfo(s);
             }
             if (mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING) {
                 mediaPlayer.pause();
                 startKnapID.setText("▶");
+
+
             } else {
                 mediaPlayer.play();
                 startKnapID.setText("⏸");
@@ -327,6 +361,7 @@ public class MyTunesController {
                     mediaPlayer.play();
                     afspilletSang = s;
                     visSangInfo(s);
+                    startKnapID.setText("⏸");
                     menu.hide();
                 });
                 miTilføjTilPlayliste.getItems().clear();
@@ -435,7 +470,7 @@ public class MyTunesController {
         sangeTableview.refresh();
     }
     // viser timer : minutter : sekunder
-    private String formaterTid(int sek) {
+    public String formaterTid(int sek) {
         return sek/60/60 + ":" + String.format("%02d", (sek / 60) % 60) + ":" + String.format("%02d", sek % 60);
     }
 }
